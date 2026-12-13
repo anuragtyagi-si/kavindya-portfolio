@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="studiokavindya monogram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="studiokavindya sk ligature">
   <title>studiokavindya</title>
-  <rect width="240" height="240" rx="50" fill="#1D1420"/>
-  <rect x="59" y="28" width="122" height="184" rx="61" fill="none" stroke="#C9A96E" stroke-width="1.6"/>
-  <text x="120" y="152" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="500" font-size="118" fill="#FAF6F0">k</text>
-  <circle cx="154" cy="75" r="5" fill="#C48B7A"/>
-  <line x1="92" y1="178" x2="148" y2="178" stroke="#C9A96E" stroke-width="1.6"/>
-  <rect x="116" y="174" width="8" height="8" transform="rotate(45 120 178)" fill="#C48B7A"/>
+  <rect width="240" height="240" rx="50" fill="#F3EBDF"/>
+  <text x="94" y="152" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="480" font-size="140" fill="#C48B7A">s</text>
+  <text x="146" y="152" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="520" font-size="140" fill="#1D1420">k</text>
+  <path d="M59 168 A61 28 0 0 0 181 168" fill="none" stroke="#C9A96E" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="181,160 189,168 180,176" fill="#C9A96E"/>
 </svg>
