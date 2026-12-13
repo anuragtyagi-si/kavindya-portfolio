@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Studio Kavindya monogram">
-  <title>Studio Kavindya</title>
-  <rect width="120" height="120" rx="26" fill="#1D1420"/>
-  <circle cx="60" cy="60" r="44" fill="none" stroke="#C9A96E" stroke-width="1.6"/>
-  <circle cx="60" cy="60" r="39.5" fill="none" stroke="#C9A96E" stroke-opacity="0.35" stroke-width="0.8"/>
-  <!-- Editorial K: stem -->
-  <rect x="45" y="36" width="7" height="48" fill="#FAF6F0"/>
-  <!-- Upper arm -->
-  <path d="M74 36 L53.5 57.5 L59 63 L80 41.5 Z" fill="#C9A96E"/>
-  <!-- Lower leg -->
-  <path d="M57 61 L76.5 84 L82 84 L62.5 61 Z" fill="#FAF6F0"/>
-  <!-- Rose diamond accent -->
-  <rect x="81" y="31" width="7" height="7" transform="rotate(45 84.5 34.5)" fill="#C48B7A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="studiokavindya monogram">
+  <title>studiokavindya</title>
+  <rect width="240" height="240" rx="50" fill="#1D1420"/>
+  <rect x="59" y="28" width="122" height="184" rx="61" fill="none" stroke="#C9A96E" stroke-width="1.6"/>
+  <text x="120" y="152" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="500" font-size="118" fill="#FAF6F0">k</text>
+  <circle cx="154" cy="75" r="5" fill="#C48B7A"/>
+  <line x1="92" y1="178" x2="148" y2="178" stroke="#C9A96E" stroke-width="1.6"/>
+  <rect x="116" y="174" width="8" height="8" transform="rotate(45 120 178)" fill="#C48B7A"/>
 </svg>
