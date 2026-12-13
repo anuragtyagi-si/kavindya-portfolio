@@ -193,3 +193,24 @@ body{background:
 .price-card .btn{justify-content:center}
 .price-note{text-align:center;color:var(--muted);max-width:680px;margin:2.4rem auto 0;font-size:.97rem}
 @media(max-width:1020px){.price-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+
+/* ---- Round 3: studiokavindya wordmark + artistic elements ---- */
+.brand-wordmark{font-style:italic;font-weight:500;letter-spacing:.01em}
+.brand-logo{border-radius:14px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+main,footer{position:relative;z-index:2}
+.ornament{display:flex;align-items:center;gap:1.2rem;max-width:520px;margin:0 auto;padding:0 1.2rem}
+.ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ornament i{color:var(--rose);font-style:normal;font-size:.95rem}
+.hero-media,.about-media{position:relative}
+.hero-media::before,.about-media::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--gold);border-radius:999px 999px var(--radius) var(--radius);opacity:.5;pointer-events:none;z-index:-1}
+.service img,.work-card img{box-shadow:0 0 0 1px rgba(201,169,110,.35),0 30px 55px -32px rgba(29,20,32,.5)}
+.work-card{transition:transform .4s ease,border-color .4s ease}
+.work-card:hover{transform:translateY(-6px);border-color:rgba(201,169,110,.55)}
+.about-copy p:first-of-type::first-letter{font-family:var(--serif);font-style:italic;font-size:3.1em;line-height:.85;float:left;padding:.06em .14em 0 0;color:var(--rose)}
+.section-head h2 em{text-decoration:underline;text-decoration-color:rgba(201,169,110,.55);text-decoration-thickness:2px;text-underline-offset:10px}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(250,246,240,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.btn:hover::after{transform:translateX(120%)}
+@media(prefers-reduced-motion:reduce){.btn::after{display:none}.work-card{transition:none}}
