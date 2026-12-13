@@ -214,3 +214,48 @@ main,footer{position:relative;z-index:2}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(250,246,240,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
 .btn:hover::after{transform:translateX(120%)}
 @media(prefers-reduced-motion:reduce){.btn::after{display:none}.work-card{transition:none}}
+
+/* ---- Round 4: 3D motion, 2D animation, texture + text design ---- */
+.hero{perspective:1200px}
+.hero-ornaments{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;display:block;will-change:transform}
+.orb-ring{width:120px;height:120px;border:2px solid rgba(201,169,110,.65);border-radius:50%;
+  box-shadow:inset 0 0 24px rgba(201,169,110,.35),0 24px 40px -18px rgba(29,20,32,.35);
+  top:6%;right:38%;animation:floaty 9s ease-in-out infinite}
+.orb-ring-sm{width:54px;height:54px;top:auto;right:auto;left:2%;bottom:14%;animation-duration:7s;animation-delay:-3s}
+.orb-sphere{width:64px;height:64px;border-radius:50%;top:16%;left:44%;
+  background:radial-gradient(circle at 32% 28%,#F6D9CE,#C48B7A 55%,#8A5A4C);
+  box-shadow:0 30px 44px -16px rgba(138,90,76,.55);animation:floaty 8s ease-in-out infinite;animation-delay:-2s}
+.orb-diamond{width:34px;height:34px;top:58%;right:4%;transform:rotate(45deg);
+  background:linear-gradient(135deg,#EBD9AE,#C9A96E 60%,#9A7B45);
+  box-shadow:0 22px 34px -14px rgba(154,123,69,.6);animation:floaty-d 10s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateX(8deg)}50%{transform:translateY(-18px) rotateX(-10deg)}}
+@keyframes floaty-d{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(58deg) translateY(-14px)}}
+.hero-media{transform-style:preserve-3d;transition:transform .5s ease}
+.price-card,.work-card{transform-style:preserve-3d}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:1.1rem 0;background:rgba(255,253,249,.55)}
+.marquee-track{display:flex;align-items:center;gap:2.6rem;width:max-content;animation:marquee 30s linear infinite}
+.marquee-track span{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink);white-space:nowrap}
+.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.ornament i{animation:spin-slow 14s linear infinite;display:inline-block}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.section{position:relative;overflow:hidden}
+.bg-word{position:absolute;top:1.2rem;left:50%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;
+  font-size:clamp(4.5rem,13vw,11rem);line-height:1;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:1px rgba(201,169,110,.28);pointer-events:none;user-select:none}
+.bg-word-light{-webkit-text-stroke-color:rgba(250,246,240,.16)}
+.pricing .section-head,.contact .section-head{position:relative}
+.work{background-image:radial-gradient(rgba(201,169,110,.16) 1.2px,transparent 1.3px);background-size:26px 26px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;animation:rise-in 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.14s}
+@keyframes rise-in{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.price-grid .reveal:nth-child(2){transition-delay:.12s}
+.price-grid .reveal:nth-child(3){transition-delay:.24s}
+@media(max-width:1020px){.orb-ring{right:6%}.orb-sphere{left:auto;right:16%}}
+@media(prefers-reduced-motion:reduce){
+  .orb,.marquee-track,.ornament i,.hero h1 .line>span{animation:none!important}
+  .hero-media,.price-card,.work-card{transition:none!important}
+}
