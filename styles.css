@@ -509,3 +509,6 @@ html.js .service.in:hover img{transform:scale(1.025);transition:transform .8s va
   98%,100%{opacity:0;transform:translateY(-15px) scale(.98)}}
 @media(max-width:1020px){.hero-artist{top:1rem}}
 @media(max-width:680px){.hero-artist{top:.6rem}}
+
+/* Round 6.2c — keep eyebrow text fully clear of the artist */
+@media(min-width:1021px){.hero-artist{left:min(45.5vw,648px)}}
