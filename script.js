@@ -370,3 +370,44 @@
     });
   }
 })();
+
+/* Round 6.1 — hologram bg-word scroll fill (pixelated 3D, subtle).
+   Progress = how centred the word is in the viewport; lerped for silk. */
+(function () {
+  'use strict';
+  var words = Array.prototype.slice.call(document.querySelectorAll('.bg-word'));
+  if (!words.length) return;
+  var state = words.map(function (el) { return { el: el, cur: 0, target: 0, near: false }; });
+  var running = false;
+
+  function measure() {
+    var vh = window.innerHeight || 1;
+    state.forEach(function (s) {
+      var r = s.el.getBoundingClientRect();
+      var centre = r.top + r.height / 2;
+      var dist = Math.abs(centre - vh * 0.52) / (vh * 0.78);
+      var p = Math.max(0, Math.min(1, 1 - dist));
+      s.target = p * p * (3 - 2 * p); /* smoothstep */
+      s.near = r.bottom > -vh * 0.4 && r.top < vh * 1.4;
+    });
+  }
+  function frame() {
+    var active = false;
+    state.forEach(function (s) {
+      if (!s.near && s.cur === 0) return;
+      s.cur += (s.target - s.cur) * 0.085;
+      if (Math.abs(s.target - s.cur) < 0.0015) s.cur = s.target;
+      else active = true;
+      s.el.style.setProperty('--holo', s.cur.toFixed(3));
+    });
+    if (active) requestAnimationFrame(frame);
+    else running = false;
+  }
+  function kick() {
+    measure();
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick, { passive: true });
+  kick();
+})();

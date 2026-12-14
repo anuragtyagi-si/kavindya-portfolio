@@ -428,3 +428,31 @@ html.js .service.in:hover img{transform:scale(1.025);transition:transform .8s va
   .hero-ornaments{display:none}
   .hero .eyebrow{font-size:.6rem;letter-spacing:.14em;flex-wrap:wrap}
 }
+
+/* Round 6.1 — hologram bg-word: 3D pixelated fill-in / fill-out on scroll.
+   --holo (0..1) is set by script.js from the word's distance to viewport
+   centre, so it fills as the section centres and dissolves scrolling away
+   in either direction. Dot-matrix mask = pixels grow until they merge. */
+.bg-word{--holo:0;transform:translateX(-50%)
+  translateY(calc((.5 - var(--holo)) * 34px))
+  perspective(900px) rotateX(calc((.5 - var(--holo)) * 16deg))
+  scale(calc(.985 + var(--holo) * .03));
+  transform-origin:50% 60%;will-change:transform}
+.bg-word::after{content:attr(data-text);position:absolute;inset:0;
+  color:transparent;-webkit-text-stroke:0;
+  background:linear-gradient(100deg,#9A7B45 0%,#C9A96E 32%,#DFA3B0 58%,#C48B7A 78%,#9A7B45 100%);
+  background-size:220% 100%;
+  background-position:calc(var(--holo) * 100%) 0;
+  -webkit-background-clip:text;background-clip:text;
+  opacity:calc(var(--holo) * .5);
+  -webkit-mask-image:radial-gradient(circle,#000 calc(var(--holo) * 74%),transparent calc(var(--holo) * 74% + 1px));
+  mask-image:radial-gradient(circle,#000 calc(var(--holo) * 74%),transparent calc(var(--holo) * 74% + 1px));
+  -webkit-mask-size:15px 15px;mask-size:15px 15px;
+  filter:drop-shadow(calc(var(--holo) * 5px) calc(var(--holo) * 7px) 0 rgba(196,139,122,.20))
+         drop-shadow(calc(var(--holo) * -5px) calc(var(--holo) * -4px) 0 rgba(201,169,110,.16))}
+.bg-word-light::after{background:linear-gradient(100deg,#C9A96E 0%,#D8B472 30%,#F3EBDF 52%,#DFA3B0 74%,#C9A96E 100%);
+  background-size:220% 100%;background-position:calc(var(--holo) * 100%) 0;
+  opacity:calc(var(--holo) * .42)}
+@media(max-width:680px){
+  .bg-word::after{-webkit-mask-size:11px 11px;mask-size:11px 11px}
+}
