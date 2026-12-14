@@ -1,0 +1,20 @@
+{
+  "name": "studiokavindya",
+  "version": "6.0.0",
+  "description": "studiokavindya portfolio \u2014 static site; Tailwind CLI only compiles the cursor layer.",
+  "scripts": {
+    "build:cursor": "tailwindcss -i src/cursor-input.css -o cursor.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anuragtyagi-si/kavindya-portfolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anuragtyagi-si/kavindya-portfolio/issues"
+  },
+  "homepage": "https://github.com/anuragtyagi-si/kavindya-portfolio#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5"
+  },
+  "private": true
+}

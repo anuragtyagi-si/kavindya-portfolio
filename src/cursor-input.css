@@ -1,0 +1,29 @@
+/* studiokavindya Round 6 — Tailwind CSS v4 compiled cursor layer.
+   Build: npx @tailwindcss/cli -i src/cursor-input.css -o cursor.css --minify
+   Preflight intentionally OFF (site has its own reset); tw: prefix isolates utilities. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+@source "../index.html";
+
+@layer components {
+  @media (hover:hover) and (pointer:fine) {
+    html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+    #sk-cursor { display: block; }
+  }
+  #sk-cursor-dot, #sk-cursor-ring {
+    will-change: transform;
+    transition: opacity .3s ease, background-color .35s ease, border-color .35s ease;
+  }
+  #sk-cursor[data-state="link"] #sk-cursor-ring {
+    background: rgba(201,168,108,.16); border-color: #D8B472;
+  }
+  #sk-cursor[data-state="view"] #sk-cursor-ring,
+  #sk-cursor[data-state="play"] #sk-cursor-ring {
+    background: rgba(27,16,25,.92); border-color: #C9A86C;
+    box-shadow: 0 18px 36px -14px rgba(27,16,25,.55);
+  }
+  #sk-cursor[data-state="view"] #sk-cursor-label,
+  #sk-cursor[data-state="play"] #sk-cursor-label { opacity: 1; }
+  #sk-cursor[data-state="view"] #sk-cursor-dot,
+  #sk-cursor[data-state="play"] #sk-cursor-dot { opacity: 0 !important; }
+}
