@@ -485,3 +485,27 @@ html.js .service.in:hover img{transform:scale(1.025);transition:transform .8s va
 @media(max-width:680px){
   .hero-artist{width:78px;right:.2rem;top:.2rem;opacity:.96}
 }
+
+/* Round 6.2b — deeper 3D feel + longer, unmissable click cycle */
+.hero-artist{top:clamp(1.4rem,3vw,2.6rem);
+  filter:drop-shadow(0 26px 22px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(216,180,114,.16))}
+.artist-cam{animation-duration:4.2s}
+@keyframes artist-click{
+  0%,66%,100%{transform:translateY(0) rotate(0)}
+  72%{transform:translateY(3px) rotate(-2deg)}
+  78%{transform:translateY(-1.5px) rotate(1deg)}
+  84%{transform:translateY(0) rotate(0)}}
+.artist-flash{animation-duration:4.2s}
+@keyframes artist-flash{
+  0%,70%{opacity:0;transform:scale(.3) rotate(0)}
+  74%{opacity:1;transform:scale(1.35) rotate(12deg)}
+  82%{opacity:.85;transform:scale(1.15) rotate(20deg)}
+  90%,100%{opacity:0;transform:scale(1.55) rotate(28deg)}}
+.artist-photo{animation-duration:4.2s}
+@keyframes artist-photo{
+  0%,74%{opacity:0;transform:translateY(10px) scale(.65) rotate(-4deg)}
+  80%{opacity:1;transform:translateY(-3px) scale(1.04) rotate(2deg)}
+  92%{opacity:1;transform:translateY(-9px) scale(1) rotate(0)}
+  98%,100%{opacity:0;transform:translateY(-15px) scale(.98)}}
+@media(max-width:1020px){.hero-artist{top:1rem}}
+@media(max-width:680px){.hero-artist{top:.6rem}}
