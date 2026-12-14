@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6.1.2">
-<link rel="stylesheet" href="cursor.css?v=6.1.2">
+<link rel="stylesheet" href="styles.css?v=6.2.0">
+<link rel="stylesheet" href="cursor.css?v=6.2.0">
 <noscript><style>.reveal,.kinetic .kw>span{opacity:1!important;transform:none!important;filter:none!important}.service img,.about-media img{clip-path:none!important}</style></noscript>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="application/ld+json">
@@ -53,7 +53,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Project enquiries welcome · Independent creative studio, Sri Lanka</p>
+      <p class="eyebrow"><span class="eyebrow-spark" aria-hidden="true">✦</span> Project enquiries welcome · Independent creative studio, Sri Lanka</p>
       <h1><span class="line"><span>Where strategy</span></span><span class="line"><span>meets <em>creative instinct.</em></span></span></h1>
       <p class="hero-sub">I'm <strong>Kavindya Sewwandi</strong>, a digital marketing specialist and visual creative bringing together strategic thinking, compelling video and considered imagery.</p>
       <div class="hero-ctas">
@@ -71,6 +71,72 @@
       </ul>
     </div>
     <div class="hero-three" aria-hidden="true"></div>
+    <div class="hero-artist" aria-hidden="true">
+      <svg viewBox="0 0 170 180" role="presentation" focusable="false">
+        <defs>
+          <linearGradient id="artistSweater" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4A2440"/><stop offset="1" stop-color="#24101F"/>
+          </linearGradient>
+          <linearGradient id="artistBeret" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#DFA3B0"/><stop offset="1" stop-color="#B96A7E"/>
+          </linearGradient>
+          <radialGradient id="artistLens" cx=".38" cy=".34" r=".85">
+            <stop offset="0" stop-color="#F7F3EC"/><stop offset=".45" stop-color="#C9A96E"/><stop offset="1" stop-color="#1D1420"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="artist-shadow" cx="85" cy="168" rx="36" ry="7" fill="#000" opacity=".28"/>
+        <g class="artist-body">
+          <!-- crossed floating legs -->
+          <path d="M52 132 Q85 118 118 132 L126 146 Q88 156 46 146 Z" fill="#E9DCC8"/>
+          <path d="M58 140 Q86 130 112 140" fill="none" stroke="#C9A96E" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="46" cy="148" rx="11" ry="6" fill="#C9A96E" transform="rotate(-14 46 148)"/>
+          <ellipse cx="126" cy="148" rx="11" ry="6" fill="#C9A96E" transform="rotate(14 126 148)"/>
+          <!-- torso -->
+          <path d="M58 82 Q85 70 112 82 L118 134 Q85 146 52 134 Z" fill="url(#artistSweater)"/>
+          <path d="M66 78 Q85 92 104 78 L100 94 Q85 104 70 94 Z" fill="#DFA3B0"/>
+          <!-- arms up to camera -->
+          <path d="M60 90 Q44 76 52 60" fill="none" stroke="#3A1C33" stroke-width="13" stroke-linecap="round"/>
+          <path d="M110 90 Q126 76 118 60" fill="none" stroke="#3A1C33" stroke-width="13" stroke-linecap="round"/>
+          <!-- head -->
+          <circle cx="85" cy="46" r="27" fill="#B07A56"/>
+          <path d="M58 44 Q60 18 86 17 Q112 18 112 44 Q104 30 85 30 Q66 30 58 44Z" fill="#24101F"/>
+          <circle cx="111" cy="24" r="9" fill="#24101F"/>
+          <!-- beret -->
+          <g transform="rotate(-9 82 20)">
+            <ellipse cx="82" cy="20" rx="34" ry="11" fill="url(#artistBeret)"/>
+            <rect x="79" y="6" width="6" height="8" rx="3" fill="#B96A7E"/>
+          </g>
+          <!-- face -->
+          <path d="M68 48 Q72 44 76 48" fill="none" stroke="#24101F" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M94 48 Q98 44 102 48" fill="none" stroke="#24101F" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M79 59 Q85 64 91 59" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="66" cy="56" r="4.5" fill="#DFA3B0" opacity=".75"/>
+          <circle cx="104" cy="56" r="4.5" fill="#DFA3B0" opacity=".75"/>
+          <!-- camera, clicking -->
+          <g class="artist-cam">
+            <path d="M58 66 Q85 52 112 66" fill="none" stroke="#C9A96E" stroke-width="2.5"/>
+            <rect x="56" y="62" width="58" height="40" rx="9" fill="#1D1420"/>
+            <rect x="56" y="62" width="58" height="11" rx="5" fill="#C9A96E"/>
+            <rect x="97" y="54" width="11" height="8" rx="3" fill="#D8B472"/>
+            <circle cx="85" cy="84" r="15" fill="#0F0A12"/>
+            <circle cx="85" cy="84" r="11" fill="url(#artistLens)"/>
+            <circle cx="81" cy="80" r="3.4" fill="#FFF" opacity=".9"/>
+            <circle cx="64" cy="68" r="2.6" fill="#F7F3EC"/>
+          </g>
+          <circle cx="53" cy="72" r="7" fill="#B07A56"/>
+          <circle cx="117" cy="72" r="7" fill="#B07A56"/>
+          <!-- flash burst -->
+          <path class="artist-flash" d="M126 34 L131 48 L145 43 L134 53 L146 60 L132 60 L136 74 L127 63 L118 74 L121 59 L107 60 L119 52 L108 43 L122 47 Z" fill="#F3D98B"/>
+          <!-- polaroid that pops out -->
+          <g class="artist-photo">
+            <rect x="122" y="84" width="34" height="42" rx="3" fill="#F7F3EC" transform="rotate(10 139 105)"/>
+            <rect x="126" y="88" width="26" height="26" fill="#2A1D2E" transform="rotate(10 139 105)"/>
+            <circle cx="146" cy="95" r="4" fill="#D8B472"/>
+            <path d="M127 112 L137 100 L143 107 L148 101 L153 112 Z" fill="#DFA3B0"/>
+          </g>
+        </g>
+      </svg>
+    </div>
     <div class="hero-ornaments" aria-hidden="true"><span class="orb orb-ring"></span><span class="orb orb-sphere"></span><span class="orb orb-diamond"></span><span class="orb orb-ring orb-ring-sm"></span></div>
     <figure class="hero-media reveal">
       <img src="assets/hero.jpg" alt="An elegant creative studio desk at golden hour with a camera, printed photographs and dried roses" width="1280" height="801" fetchpriority="high">
@@ -288,6 +354,6 @@
     <span id="sk-cursor-label" class="tw:text-[10px] tw:font-bold tw:tracking-[0.18em] tw:uppercase tw:text-[#F7F3EC] tw:opacity-0"></span>
   </div>
 </div>
-<script src="script.js?v=6.1.2"></script>
+<script src="script.js?v=6.2.0"></script>
 </body>
 </html>
