@@ -1,4 +1,4 @@
-// studiokavindya v8.5.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v8.8.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -331,6 +331,12 @@
   var heroImg = document.querySelector('.hero-media img');
   var playhead = document.querySelector('.playhead');
   var tlTracks = document.querySelector('.tl-tracks');
+  var heroPanel = document.querySelector('.hero-panel');
+  var tlVisible = true, tlTime = 0, tlLast = 0;
+  if (heroPanel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { tlVisible = es[0].isIntersecting; }, {threshold: 0.05}).observe(heroPanel);
+  }
+  var morphSections = Array.prototype.slice.call(document.querySelectorAll('.section'));
   var parallaxImgs = Array.prototype.slice.call(
     document.querySelectorAll('.work-card img,.about-media img,.service img'));
   var loop = function (now) {
@@ -371,12 +377,30 @@
           heroEl.style.setProperty('--hero-p', hp.toFixed(3));
           if (heroCopy) heroCopy.style.transform = 'translateY(' + (-hp * 34 * mob).toFixed(1) + 'px)';
           if (heroImg) heroImg.style.setProperty('--py', (hp * 26 * mob).toFixed(1) + 'px');
-          if (playhead && tlTracks) {
-            var tw = tlTracks.clientWidth - 52;
-            playhead.style.transform = 'translateX(' + (hp * tw).toFixed(1) + 'px)';
-          }
         }
       }
+      /* v8.8.0 independent edit-suite playhead: time-based ping-pong loop,
+         pauses offscreen / tab hidden, never scroll-scrubbed */
+      if (playhead && tlTracks) {
+        var dt = tlLast ? Math.min(64, now - tlLast) : 16;
+        if (tlVisible) tlTime += dt;
+        var cycle = 14000, ph = (tlTime % cycle) / cycle;
+        var tri = ph < 0.5 ? ph * 2 : 2 - ph * 2;
+        var eased = tri * tri * (3 - 2 * tri);
+        var tw = Math.max(0, tlTracks.clientWidth - 52);
+        playhead.style.transform = 'translateX(' + (eased * tw).toFixed(1) + 'px)';
+      }
+      tlLast = now;
+      /* v8.8.0 smooth scroller morph: sections fade+zoom in as they enter */
+      morphSections.forEach(function (sec) {
+        var r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
+        var e = 1 - Math.pow(1 - p, 3);
+        var mobS = window.innerWidth < 760 ? 0.5 : 1;
+        sec.style.opacity = (0.35 + 0.65 * e).toFixed(3);
+        sec.style.transform = 'scale(' + (1 - 0.04 * mobS * (1 - e)).toFixed(4) + ') translateY(' + ((1 - e) * 26 * mobS).toFixed(1) + 'px)';
+      });
       parallaxImgs.forEach(function (img) {
         var r = img.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
