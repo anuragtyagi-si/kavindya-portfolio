@@ -51,7 +51,7 @@
     if (!pending.length) { clearInterval(backup); return; }
     pending.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.94 && r.bottom > 0) {
+      if (r.top < window.innerHeight * 0.94) { /* incl. fast-scroll/anchor-jump passed elements */
         el.classList.add('in'); el.classList.add('inview');
       }
     });
