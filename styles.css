@@ -294,3 +294,17 @@ html.js .kinetic .line:nth-child(4)>span{transition-delay:.3s}
   .btn-large{word-break:normal;overflow-wrap:anywhere;text-align:center}
   .price-card{padding:1.8rem 1.4rem}
 }
+
+/* v8.1.1 cursor fix: instant dot + lerped square, native hidden on fine pointers */
+@media(hover:hover) and (pointer:fine){
+  body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor [data-cursor]{cursor:none}
+}
+#sk-cursor{width:76px;height:76px;background:var(--cobalt);border:2px solid var(--ink);
+  transition:opacity .3s var(--ease-lux),background .3s;will-change:transform;contain:layout style}
+#sk-cursor span{opacity:0;transform:scale(.85);transition:opacity .22s,transform .3s var(--ease-lux)}
+#sk-cursor.big span{opacity:1;transform:scale(1)}
+#sk-cursor-dot{position:fixed;top:0;left:0;z-index:91;width:6px;height:6px;background:var(--lime);
+  border:1.5px solid var(--ink);pointer-events:none;opacity:0;will-change:transform;
+  transition:opacity .25s}
+#sk-cursor-dot.on{opacity:1}
+@media(hover:none),(pointer:coarse){#sk-cursor,#sk-cursor-dot{display:none!important}}
