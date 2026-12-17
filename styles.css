@@ -25,11 +25,12 @@ a{color:inherit}
 ::selection{background:var(--lime);color:var(--ink)}
 section[id]{scroll-margin-top:84px}
 .site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.4rem;padding:.7rem var(--pad);background:var(--paper);border-bottom:2px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;flex-wrap:nowrap;min-width:0;flex:none}
 .brand-chip{display:grid;place-items:center;width:46px;height:46px;background:var(--ink);flex:none}
 .brand-chip img{width:34px;height:34px;filter:invert(1)}
-.brand-text{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.05;display:flex;flex-direction:column}
-.brand-text small{font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.24em;color:var(--ink-2)}
+.brand-text{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;line-height:1.05;display:block;white-space:nowrap;min-width:0}
+.brand-letter{display:inline-block;white-space:nowrap}
+.brand-text small{display:block;white-space:nowrap;font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.24em;color:var(--ink-2)}
 .header-status{margin-left:auto;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.18em;display:flex;align-items:center;gap:.5rem}
 .rec-dot{width:9px;height:9px;background:var(--rec);border-radius:50%;animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.15}}
