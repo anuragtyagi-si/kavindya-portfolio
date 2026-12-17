@@ -1,4 +1,4 @@
-// studiokavindya v9.0.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v9.1.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -120,59 +120,9 @@
     }, { threshold: 0.25 }).observe(priceGrid);
   } else if (priceGrid) { countPrices(); }
 
-  /* v8.9.0 stack cards: sections slide over previous; JS sets each card's
-     sticky top so tall sections pin only when their bottom is reached */
-  var mainEl = document.querySelector('main');
-  var stackEls = Array.prototype.slice.call(
-    document.querySelectorAll('main > .hero, main > .marquee, main > .section'));
-  var footerEl = document.querySelector('.site-footer');
-  if (footerEl) stackEls.push(footerEl);
-  stackEls.forEach(function (el, i) {
-    el.classList.add('stack-card');
-    el.style.zIndex = String(i + 1);
-  });
-  var measureStack = function () {
-  
-  /* keyboard focus inside a covered stack card: bring that card back on top */
-  document.addEventListener('focusin', function (ev) {
-    var card = ev.target.closest ? ev.target.closest('.stack-card') : null;
-    if (!card || card === footerEl) return;
-    var idx = stackEls.indexOf(card);
-    var next = stackEls[idx + 1];
-    if (next && next.getBoundingClientRect().top < window.innerHeight * 0.55) {
-      var ft = flowTop(card);
-      if (ft !== null) window.scrollTo({ top: Math.max(0, ft - 76), behavior: 'smooth' });
-    }
-  });
-
-  var header = document.querySelector('.site-header');
-    var headerH = header ? header.offsetHeight : 72;
-    var vh = window.innerHeight;
-    stackEls.forEach(function (el) {
-      var top = Math.min(headerH, vh - el.offsetHeight);
-      el.style.setProperty('--stack-top', top + 'px');
-    });
-  };
-  measureStack();
-  window.addEventListener('resize', measureStack, { passive: true });
-  window.addEventListener('load', measureStack);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureStack);
-  if ('ResizeObserver' in window) {
-    var stackRO = new ResizeObserver(function () { measureStack(); });
-    stackEls.forEach(function (el) { stackRO.observe(el); });
-  }
-  /* layout (flow) top of a main child, ignoring sticky pinning/transforms */
-  var flowTop = function (target) {
-    if (!mainEl || target.parentElement !== mainEl) return null;
-    var y = mainEl.getBoundingClientRect().top + window.scrollY;
-    var kids = mainEl.children;
-    for (var i = 0; i < kids.length; i++) {
-      var mt = parseFloat(getComputedStyle(kids[i]).marginTop) || 0;
-      if (kids[i] === target) return y + mt;
-      y += kids[i].offsetHeight + mt;
-    }
-    return null;
-  };
+  /* v9.1.0 smooth reveal system: normal flow, no stacking/pinning.
+     Scroll progress bar (popular award-site pattern), rAF-driven below. */
+  var progressBar = document.querySelector('.scroll-progress i');
 
   /* smooth anchors with sticky-header offset */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -182,9 +132,8 @@
       var target = document.querySelector(id);
       if (!target) return;
       ev.preventDefault();
-      var ft = id === '#top' ? 0 : flowTop(target);
       var y = id === '#top' ? 0
-        : (ft !== null ? ft : target.getBoundingClientRect().top + window.scrollY) - 76;
+        : target.getBoundingClientRect().top + window.scrollY - 76;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       history.replaceState(null, '', id);
     });
@@ -392,7 +341,6 @@
   if (heroPanel && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { tlVisible = es[0].isIntersecting; }, {threshold: 0.05}).observe(heroPanel);
   }
-  var morphSections = Array.prototype.slice.call(document.querySelectorAll('.section'));
   var parallaxImgs = Array.prototype.slice.call(
     document.querySelectorAll('.work-card img,.about-media img,.service img'));
   var loop = function (now) {
@@ -413,6 +361,11 @@
       } else if (vel !== 0) {
         vel = 0; marquee.style.setProperty('--vel', '0');
       }
+    }
+    if (progressBar && !document.hidden) {
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var pp = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = 'scaleX(' + pp.toFixed(4) + ')';
     }
     if (fine && cursor && cursorOn && !document.hidden) {
       cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
@@ -447,41 +400,6 @@
         playhead.style.transform = 'translateX(' + (eased * tw).toFixed(1) + 'px)';
       }
       tlLast = now;
-      /* v9.0.0 stack morph blend: one continuous smootherstep progress
-         per card drives scale/translate/radius/shadow/edge-sheen in,
-         and previous-card scale/dim out — no abrupt steps */
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var smoother = function (p) { p = Math.max(0, Math.min(1, p)); return p * p * p * (p * (p * 6 - 15) + 10); };
-      if (!reduceMotion) stackEls.forEach(function (sec, i) {
-        var r = sec.getBoundingClientRect();
-        var next = stackEls[i + 1];
-        var nr = next ? next.getBoundingClientRect() : null;
-        if (r.bottom < -80 || (r.top > vh && (!nr || nr.top > vh))) return;
-        var mobS = window.innerWidth < 769 ? 0.45 : 1;
-        var isHero = sec.classList.contains('hero');
-        /* entry morph: long blend zone, completes just before pin */
-        var e = isHero ? 1 : smoother((vh - r.top) / (vh * 0.94));
-        /* exit: cover progress of next card sliding over this one */
-        var ce = nr ? smoother((vh - nr.top) / Math.max(1, vh - 72)) : 0;
-        var scale = (1 - 0.03 * mobS * (1 - e)) * (1 - 0.05 * mobS * ce);
-        var ty = (1 - e) * 30 * mobS - 14 * mobS * ce;
-        sec.style.transform = 'translateY(' + ty.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
-        /* corner radius morph: large soft -> settled Signal frame */
-        var rSettled = window.innerWidth < 769 ? 20 : 30;
-        var rStart = window.innerWidth < 769 ? 38 : 58;
-        sec.style.setProperty('--stack-radius', (isHero ? 0 : rSettled + (rStart - rSettled) * (1 - e)).toFixed(1) + 'px');
-        /* shadow grows gradually as card rises over previous */
-        sec.style.setProperty('--stack-shadow-y', (-8 - 20 * e * mobS - 4 * (1 - mobS)).toFixed(1) + 'px');
-        sec.style.setProperty('--stack-shadow-blur', (26 + 38 * e * mobS + 8 * (1 - mobS)).toFixed(1) + 'px');
-        sec.style.setProperty('--stack-shadow-a', (0.08 + 0.16 * e).toFixed(3));
-        /* edge sheen peaks mid-blend, gone when settled */
-        sec.style.setProperty('--stack-edge', (isHero ? 0 : Math.sin(Math.PI * e)).toFixed(3));
-        /* previous-card dim veil, continuous with cover */
-        sec.style.setProperty('--stack-dim', (0.30 * mobS * ce).toFixed(3));
-        /* content head fade/zoom synced to same progress */
-        sec.style.setProperty('--stack-entry', e.toFixed(3));
-        if (sec.classList.contains('section')) sec.style.opacity = '1';
-      });
       parallaxImgs.forEach(function (img) {
         var r = img.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
