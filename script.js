@@ -276,4 +276,15 @@
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+
+  /* v8.4.0 footer wordmark reveal + floating TOP overlap fix */
+  var footer = document.querySelector('.site-footer');
+  if (footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) footer.classList.add('in');
+        document.body.classList.toggle('footer-visible', e.isIntersecting);
+      });
+    }, { threshold: 0.12 }).observe(footer);
+  } else if (footer) { footer.classList.add('in'); }
 })();
