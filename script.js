@@ -208,7 +208,7 @@
   fxLayer.className = 'click-fx';
   fxLayer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(fxLayer);
-  var fxColors = ['#003CE6', '#D9FF43', '#0D0E10', '#003CE6', '#D9FF43', '#FFFFFF'];
+  var fxColors = ['#C73E6D', '#F7C8D8', '#232026', '#C73E6D', '#F7C8D8', '#FFFFFF'];
   var fxGlyphs = ['+', '×', '▸'];
   var fxReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fxLast = 0, fxActive = 0;
@@ -235,7 +235,7 @@
       p.style.width = (rect ? fxRand(14, 20) : fxRand(7, 12)).toFixed(0) + 'px';
       p.style.height = (rect ? fxRand(5, 7) : fxRand(7, 12)).toFixed(0) + 'px';
       p.style.background = fxColors[i % fxColors.length];
-      p.style.boxShadow = 'inset 0 0 0 1.5px #0D0E10';
+      p.style.boxShadow = 'inset 0 0 0 1.5px #232026';
       var ang = (i / count) * Math.PI * 2 + fxRand(-0.25, 0.25);
       var dist = fxRand(48, 98);
       spawn(p, Math.cos(ang) * dist, Math.sin(ang) * dist - 10,
@@ -246,16 +246,16 @@
         var b = document.createElement('b');
         b.textContent = g;
         b.style.fontSize = fxRand(14, 18).toFixed(0) + 'px';
-        b.style.color = gi === 1 ? '#0D0E10' : '#003CE6';
+        b.style.color = gi === 1 ? '#232026' : '#C73E6D';
         var a2 = fxRand(0, Math.PI * 2), d2 = fxRand(40, 72);
         spawn(b, Math.cos(a2) * d2, Math.sin(a2) * d2 - 14, fxRand(-70, 70), fxRand(740, 880), 30);
       });
       var rec = document.createElement('i');
       rec.className = 'rec';
-      rec.style.width = '10px'; rec.style.height = '10px'; rec.style.background = '#E63312';
+      rec.style.width = '10px'; rec.style.height = '10px'; rec.style.background = '#D92B4F';
       spawn(rec, fxRand(-26, 26), fxRand(-70, -48), 0, 820, 10);
     }
-    [[20, '#003CE6', 0], [14, '#D9FF43', 70]].forEach(function (r) {
+    [[20, '#C73E6D', 0], [14, '#F7C8D8', 70]].forEach(function (r) {
       var s = document.createElement('s');
       s.style.width = r[0] + 'px'; s.style.height = r[0] + 'px'; s.style.borderColor = r[1];
       s.style.left = x + 'px'; s.style.top = y + 'px';
@@ -498,7 +498,7 @@
     brand.addEventListener('click',function(){
       playLogoSound();
       brand.classList.remove('logo-pop'); void brand.offsetWidth; brand.classList.add('logo-pop');
-      var glyphs=['✦','+','▸','✦'],cols=['#003CE6','#9db800','#003CE6','#E63312'];
+      var glyphs=['✦','+','▸','✦'],cols=['#C73E6D','#C73E6D','#C73E6D','#D92B4F'];
       glyphs.forEach(function(g,i){
         var sp=document.createElement('span');sp.className='brand-spark';sp.textContent=g;
         sp.style.left='18px';sp.style.top='8px';sp.style.color=cols[i];sp.style.fontSize=(11+i*2)+'px';
@@ -550,7 +550,7 @@
           ], { duration: 780, delay: dist * 48, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
         });
         var glyphs = ['✦', '+', '▸', '✦', '■', '+', '✦', '▸', '+', '✦'];
-        var cols = ['#D9FF43', '#6696FF', '#F4F5F2', '#D9FF43', '#003CE6', '#6696FF', '#E63312', '#D9FF43', '#F4F5F2', '#6696FF'];
+        var cols = ['#F7C8D8', '#F2A7C3', '#FBF6F1', '#F7C8D8', '#C73E6D', '#F2A7C3', '#D92B4F', '#F7C8D8', '#FBF6F1', '#F2A7C3'];
         glyphs.forEach(function (g, i) {
           var sp = document.createElement('span');
           sp.className = 'fw-spark'; sp.textContent = g;
@@ -593,7 +593,7 @@
       var cx = priceBadge.offsetLeft + priceBadge.offsetWidth / 2;
       var cy = priceBadge.offsetTop + priceBadge.offsetHeight / 2;
       var glyphs = ['✦', '+', '▸', '✦', '■', '+', '✦', '+'];
-      var cols = ['#003CE6', '#E63312', '#0D0E10', '#003CE6', '#E63312', '#0D0E10', '#003CE6', '#E63312'];
+      var cols = ['#C73E6D', '#D92B4F', '#232026', '#C73E6D', '#D92B4F', '#232026', '#C73E6D', '#D92B4F'];
       glyphs.forEach(function (g, i) {
         var sp = document.createElement('span');
         sp.className = 'badge-spark'; sp.textContent = g;
