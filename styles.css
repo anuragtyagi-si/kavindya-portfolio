@@ -308,3 +308,16 @@ html.js .kinetic .line:nth-child(4)>span{transition-delay:.3s}
   transition:opacity .25s}
 #sk-cursor-dot.on{opacity:1}
 @media(hover:none),(pointer:coarse){#sk-cursor,#sk-cursor-dot{display:none!important}}
+
+/* v8.1.1 floating back-to-top */
+#back-top{position:fixed;right:20px;bottom:20px;z-index:80;display:inline-flex;align-items:center;gap:.45rem;
+  min-height:52px;padding:.8rem 1rem;background:var(--ink);color:var(--lime);border:2px solid var(--ink);
+  box-shadow:6px 6px 0 var(--cobalt);font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.16em;
+  opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;
+  transition:opacity .35s var(--ease-lux),transform .45s var(--ease-lux),visibility .35s,background .25s,color .25s,box-shadow .25s}
+#back-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#back-top svg{width:17px;height:17px}
+#back-top:hover{background:var(--lime);color:var(--ink);box-shadow:3px 3px 0 var(--cobalt)}
+#back-top:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--cobalt)}
+#back-top:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+@media(max-width:680px){#back-top{right:14px;bottom:14px;min-width:52px;justify-content:center;padding:.8rem}}

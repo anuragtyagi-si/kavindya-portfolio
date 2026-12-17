@@ -40,16 +40,22 @@
       var target = document.querySelector(id);
       if (!target) return;
       ev.preventDefault();
-      var y = target.getBoundingClientRect().top + window.scrollY - 76;
+      var y = id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 76;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       history.replaceState(null, '', id);
     });
   });
 
   var header = document.querySelector('.site-header');
+  var backTop = document.getElementById('back-top');
   var onScrollHeader = function () {
     if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+    if (backTop) backTop.classList.toggle('show', window.scrollY > 600);
   };
+  if (backTop) backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.replaceState(null, '', '#top');
+  });
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
