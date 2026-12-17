@@ -321,3 +321,11 @@ html.js .kinetic .line:nth-child(4)>span{transition-delay:.3s}
 #back-top:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--cobalt)}
 #back-top:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
 @media(max-width:680px){#back-top{right:14px;bottom:14px;min-width:52px;justify-content:center;padding:.8rem}}
+
+/* v8.3.0 whimsical click bursts — Signal Grid: sharp squares, mono glyphs, REC dot */
+.click-fx{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.click-fx i,.click-fx b,.click-fx s{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity}
+.click-fx i{display:block}
+.click-fx i.rec{border-radius:50%;border:1.5px solid var(--ink)}
+.click-fx b{font-family:var(--mono);font-weight:700;line-height:1}
+.click-fx s{display:block;border:3px solid var(--cobalt)}
