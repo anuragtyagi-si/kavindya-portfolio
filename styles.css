@@ -800,3 +800,44 @@ main{overflow-x:clip}
 .scroll-progress{z-index:1000}
 html.menu-open,body.menu-open{overflow:hidden}
 html.menu-open .site-header,body.menu-open .site-header{position:fixed!important;top:0;opacity:1!important;visibility:visible!important}
+
+/* ===== v9.4.0 MOST BOOKED badge: shaky-floating sticker =====
+   Pinned to the lime card by its bottom edge (transform-origin
+   bottom centre): gentle wobble +-3deg around the -3deg rest tilt,
+   float +-4px, shadow grows/shifts as it lifts so it still reads
+   attached to the card behind, one playful shake burst per loop. */
+.price-badge{transform:rotate(-3deg);transform-origin:50% 100%;
+  box-shadow:4px 5px 0 var(--ink);will-change:transform;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+html.js .price-featured.in .price-badge{
+  animation:badge-float 6.5s ease-in-out 1.3s infinite}
+html.js .price-featured.in .price-badge.badge-paused{animation-play-state:paused}
+html.js .price-featured.in .price-badge.badge-wiggle{
+  animation:badge-wiggle .95s cubic-bezier(.22,1,.36,1) 1}
+@keyframes badge-float{
+  0%,100%{transform:translate(0,0) rotate(-3deg);box-shadow:4px 5px 0 var(--ink)}
+  18%{transform:translate(0,-4px) rotate(-.5deg);box-shadow:6px 10px 0 rgba(13,14,16,.85)}
+  36%{transform:translate(0,-1px) rotate(-5.5deg);box-shadow:5px 7px 0 var(--ink)}
+  54%{transform:translate(0,-4.5px) rotate(-1deg);box-shadow:6px 11px 0 rgba(13,14,16,.8)}
+  68%{transform:translate(0,0) rotate(-3.5deg);box-shadow:4px 5px 0 var(--ink)}
+  74%{transform:translate(-1.5px,-2px) rotate(-7.5deg);box-shadow:5px 8px 0 var(--ink)}
+  78%{transform:translate(1.5px,-3px) rotate(1.5deg);box-shadow:6px 9px 0 rgba(13,14,16,.85)}
+  82%{transform:translate(-1px,-1px) rotate(-6.5deg);box-shadow:5px 7px 0 var(--ink)}
+  86%{transform:translate(1px,-2px) rotate(-.5deg);box-shadow:5px 8px 0 var(--ink)}
+  90%{transform:translate(0,0) rotate(-3deg);box-shadow:4px 5px 0 var(--ink)}
+}
+@keyframes badge-wiggle{
+  0%{transform:translateY(0) rotate(-3deg) scale(1);box-shadow:4px 5px 0 var(--ink)}
+  22%{transform:translateY(-8px) rotate(-10deg) scale(1.09);box-shadow:7px 13px 0 rgba(13,14,16,.8)}
+  45%{transform:translateY(-5px) rotate(4deg) scale(1.06);box-shadow:6px 11px 0 rgba(13,14,16,.85)}
+  65%{transform:translateY(-6px) rotate(-7deg) scale(1.04);box-shadow:6px 10px 0 var(--ink)}
+  82%{transform:translateY(-2px) rotate(-1deg) scale(1.01);box-shadow:5px 7px 0 var(--ink)}
+  100%{transform:translateY(0) rotate(-3deg) scale(1);box-shadow:4px 5px 0 var(--ink)}
+}
+.badge-spark{position:absolute;z-index:4;pointer-events:none;font-family:var(--mono);
+  font-weight:700;line-height:1;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){
+  html.js .price-featured.in .price-badge,
+  html.js .price-featured.in .price-badge.badge-wiggle{animation:none!important}
+  .price-badge{transform:rotate(-3deg)}
+}

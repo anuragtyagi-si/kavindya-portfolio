@@ -570,4 +570,52 @@
       }
     });
   }
+
+  /* v9.4.0 MOST BOOKED badge: pause float offscreen, hover/tap wiggle + sparkles */
+  var priceBadge = document.querySelector('.price-badge');
+  if (priceBadge) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        priceBadge.classList.toggle('badge-paused', !en[0].isIntersecting);
+      }, { threshold: 0.05 }).observe(priceBadge);
+    }
+    document.addEventListener('visibilitychange', function () {
+      priceBadge.classList.toggle('badge-paused', document.hidden);
+    });
+    var badgeLast = 0;
+    var badgeWiggle = function () {
+      var now = performance.now(); if (now - badgeLast < 1000 || fxReduced) return;
+      badgeLast = now;
+      priceBadge.classList.remove('badge-wiggle');
+      void priceBadge.offsetWidth; /* restart animation */
+      priceBadge.classList.add('badge-wiggle');
+      var card = priceBadge.parentElement;
+      var cx = priceBadge.offsetLeft + priceBadge.offsetWidth / 2;
+      var cy = priceBadge.offsetTop + priceBadge.offsetHeight / 2;
+      var glyphs = ['✦', '+', '▸', '✦', '■', '+', '✦', '+'];
+      var cols = ['#003CE6', '#E63312', '#0D0E10', '#003CE6', '#E63312', '#0D0E10', '#003CE6', '#E63312'];
+      glyphs.forEach(function (g, i) {
+        var sp = document.createElement('span');
+        sp.className = 'badge-spark'; sp.textContent = g;
+        sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
+        sp.style.color = cols[i];
+        sp.style.fontSize = (11 + (i % 3) * 4) + 'px';
+        card.appendChild(sp);
+        var ang = (i / glyphs.length) * Math.PI * 2 - Math.PI / 2;
+        var distPx = 42 + (i % 3) * 22;
+        sp.animate([
+          { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(calc(-50% + ' + (Math.cos(ang) * distPx).toFixed(0) + 'px),calc(-50% + ' + (Math.sin(ang) * distPx - 26).toFixed(0) + 'px)) scale(1.15) rotate(' + (i % 2 ? 70 : -70) + 'deg)', opacity: 0 }
+        ], { duration: 780, delay: i * 26, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards' });
+        setTimeout(function () { sp.remove(); }, 1100);
+      });
+    };
+    priceBadge.addEventListener('animationend', function (e) {
+      if (e.animationName === 'badge-wiggle') priceBadge.classList.remove('badge-wiggle');
+    });
+    if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      priceBadge.addEventListener('pointerenter', badgeWiggle);
+    }
+    priceBadge.addEventListener('click', badgeWiggle);
+  }
 })();
