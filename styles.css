@@ -841,3 +841,13 @@ html.js .price-featured.in .price-badge.badge-wiggle{
   html.js .price-featured.in .price-badge.badge-wiggle{animation:none!important}
   .price-badge{transform:rotate(-3deg)}
 }
+
+/* ===== v9.4.1 cursor above fixed header =====
+   v9.3.2 raised header to z-index:999 (iOS fix), but custom cursor
+   (z90) / dot (z91) / click-fx (z95) stayed below it while native
+   cursor is none on fine pointers -> mouse invisible over header.
+   Cursor layers now sit above header (999) and progress (1000). */
+.click-fx{z-index:1001!important}
+#sk-cursor{z-index:1002!important}
+#sk-cursor-dot{z-index:1003!important}
+.skip:focus{z-index:1004}
