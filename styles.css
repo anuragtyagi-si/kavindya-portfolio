@@ -12,8 +12,8 @@
   --pad:clamp(1rem,4vw,3.5rem);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
   background-image:linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
   background-size:calc(100%/12) 100%;background-repeat:repeat}
 img{display:block;max-width:100%;height:auto}
@@ -784,3 +784,19 @@ body{padding-top:72px}
 .site-header{position:fixed;top:0;left:0;right:0;z-index:90;transform:none!important;opacity:1!important;visibility:visible!important}
 @media(max-width:1100px){body{padding-top:88px}}
 @media(max-width:760px){body{padding-top:74px}}
+
+/* ===== v9.3.2 header hardening (iOS Safari disappearance) =====
+   No overflow-x:clip/hidden on html/body ancestors, no ancestor
+   transform/filter: header is direct body child, position:fixed.
+   Horizontal scroll contained on <main> (not a header ancestor). */
+html,body{overflow-x:visible!important;transform:none!important;filter:none!important}
+main{overflow-x:clip}
+.site-header{position:fixed!important;top:0;left:0;right:0;z-index:999!important;
+  padding-top:calc(.7rem + env(safe-area-inset-top,0px));
+  background:#F4F5F2!important;opacity:1!important;visibility:visible!important;
+  transform:translateZ(0)!important;-webkit-transform:translateZ(0)!important;
+  will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  -webkit-perspective:1000px;perspective:1000px;isolation:isolate}
+.scroll-progress{z-index:1000}
+html.menu-open,body.menu-open{overflow:hidden}
+html.menu-open .site-header,body.menu-open .site-header{position:fixed!important;top:0;opacity:1!important;visibility:visible!important}
