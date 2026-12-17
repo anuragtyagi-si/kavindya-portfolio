@@ -562,3 +562,45 @@ html.js .hero-panel.reveal.in{transform:none;clip-path:inset(0 0 0 0 round 0)}
   .section{transform:none!important;opacity:1!important}
   html.js .work-card img,html.js .hero-panel.reveal{clip-path:none!important}
 }
+
+/* ===== v8.9.0 stack-like section scrolling =====
+   Each section is an opaque card that slides up over the previous one.
+   JS measures every card and sets --stack-top = min(header, 100vh - height),
+   so tall sections only pin once their bottom is reached (never trapped),
+   short sections pin under the header. Mobile/reduced-motion: no sticky. */
+main>.hero,main>.section{max-width:none;margin-inline:0;
+  padding-inline:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)))}
+.stack-card{position:relative;isolation:isolate;border-radius:30px 30px 0 0;
+  border-top:2px solid var(--ink);box-shadow:0 -24px 52px rgba(13,14,16,.22);
+  transform-origin:50% 0;margin-top:-30px}
+main>.hero.stack-card{border-radius:0;border-top:0;box-shadow:none;margin-top:0;
+  background-color:var(--paper)}
+main>.marquee.stack-card{background:var(--ink)}
+#services.stack-card,#process.stack-card{background-color:var(--paper);
+  background-image:linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:calc(100%/12) 100%}
+#pricing.stack-card{background-color:#EEF1E9;
+  background-image:linear-gradient(90deg,rgba(0,60,230,.10) 1px,transparent 1px);
+  background-size:calc(100%/12) 100%}
+#about.stack-card{background-color:var(--concrete);
+  background-image:linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:calc(100%/12) 100%}
+#work.stack-card{background-color:var(--ink)}
+#contact.stack-card{background-color:var(--lime)}
+.site-footer.stack-card{position:relative;background-color:var(--ink)}
+/* dim veil on the card being covered (JS drives --stack-dim) */
+.stack-card::after{content:"";position:absolute;inset:0;z-index:70;pointer-events:none;
+  background:var(--ink);opacity:var(--stack-dim,0);border-radius:inherit}
+@media(min-width:769px){
+  .stack-card{position:sticky;top:var(--stack-top,72px)}
+  .site-footer.stack-card{position:relative}
+}
+@media(max-width:768px){
+  .stack-card{border-radius:20px 20px 0 0;margin-top:-20px;
+    box-shadow:0 -16px 36px rgba(13,14,16,.20)}
+  main>.hero.stack-card{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .stack-card{position:relative!important;transform:none!important}
+  .stack-card::after{display:none}
+}

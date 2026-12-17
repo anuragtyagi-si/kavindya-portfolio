@@ -1,4 +1,4 @@
-// studiokavindya v8.8.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v8.9.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -120,6 +120,60 @@
     }, { threshold: 0.25 }).observe(priceGrid);
   } else if (priceGrid) { countPrices(); }
 
+  /* v8.9.0 stack cards: sections slide over previous; JS sets each card's
+     sticky top so tall sections pin only when their bottom is reached */
+  var mainEl = document.querySelector('main');
+  var stackEls = Array.prototype.slice.call(
+    document.querySelectorAll('main > .hero, main > .marquee, main > .section'));
+  var footerEl = document.querySelector('.site-footer');
+  if (footerEl) stackEls.push(footerEl);
+  stackEls.forEach(function (el, i) {
+    el.classList.add('stack-card');
+    el.style.zIndex = String(i + 1);
+  });
+  var measureStack = function () {
+  
+  /* keyboard focus inside a covered stack card: bring that card back on top */
+  document.addEventListener('focusin', function (ev) {
+    var card = ev.target.closest ? ev.target.closest('.stack-card') : null;
+    if (!card || card === footerEl) return;
+    var idx = stackEls.indexOf(card);
+    var next = stackEls[idx + 1];
+    if (next && next.getBoundingClientRect().top < window.innerHeight * 0.55) {
+      var ft = flowTop(card);
+      if (ft !== null) window.scrollTo({ top: Math.max(0, ft - 76), behavior: 'smooth' });
+    }
+  });
+
+  var header = document.querySelector('.site-header');
+    var headerH = header ? header.offsetHeight : 72;
+    var vh = window.innerHeight;
+    stackEls.forEach(function (el) {
+      var top = Math.min(headerH, vh - el.offsetHeight);
+      el.style.setProperty('--stack-top', top + 'px');
+    });
+  };
+  measureStack();
+  window.addEventListener('resize', measureStack, { passive: true });
+  window.addEventListener('load', measureStack);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureStack);
+  if ('ResizeObserver' in window) {
+    var stackRO = new ResizeObserver(function () { measureStack(); });
+    stackEls.forEach(function (el) { stackRO.observe(el); });
+  }
+  /* layout (flow) top of a main child, ignoring sticky pinning/transforms */
+  var flowTop = function (target) {
+    if (!mainEl || target.parentElement !== mainEl) return null;
+    var y = mainEl.getBoundingClientRect().top + window.scrollY;
+    var kids = mainEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var mt = parseFloat(getComputedStyle(kids[i]).marginTop) || 0;
+      if (kids[i] === target) return y + mt;
+      y += kids[i].offsetHeight + mt;
+    }
+    return null;
+  };
+
   /* smooth anchors with sticky-header offset */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
@@ -128,7 +182,9 @@
       var target = document.querySelector(id);
       if (!target) return;
       ev.preventDefault();
-      var y = id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 76;
+      var ft = id === '#top' ? 0 : flowTop(target);
+      var y = id === '#top' ? 0
+        : (ft !== null ? ft : target.getBoundingClientRect().top + window.scrollY) - 76;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       history.replaceState(null, '', id);
     });
@@ -391,15 +447,30 @@
         playhead.style.transform = 'translateX(' + (eased * tw).toFixed(1) + 'px)';
       }
       tlLast = now;
-      /* v8.8.0 smooth scroller morph: sections fade+zoom in as they enter */
-      morphSections.forEach(function (sec) {
+      /* v8.9.0 stack + morph: entering card fades/zooms in while the card
+         being covered scales down and dims under it */
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) stackEls.forEach(function (sec, i) {
         var r = sec.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
-        var e = 1 - Math.pow(1 - p, 3);
-        var mobS = window.innerWidth < 760 ? 0.5 : 1;
-        sec.style.opacity = (0.35 + 0.65 * e).toFixed(3);
-        sec.style.transform = 'scale(' + (1 - 0.04 * mobS * (1 - e)).toFixed(4) + ') translateY(' + ((1 - e) * 26 * mobS).toFixed(1) + 'px)';
+        var next = stackEls[i + 1];
+        var nr = next ? next.getBoundingClientRect() : null;
+        if (r.bottom < -80 || (r.top > vh && (!nr || nr.top > vh))) return;
+        var mobS = window.innerWidth < 769 ? 0.45 : 1;
+        /* entry fade/zoom (content sections only, as v8.8.0) */
+        var e = 1;
+        if (sec.classList.contains('section')) {
+          var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
+          e = 1 - Math.pow(1 - p, 3);
+          sec.style.opacity = '1'; /* stack card stays opaque; content reveals fade */
+        }
+        /* exit: cover progress of the next card sliding over this one */
+        var cover = 0;
+        if (nr && next !== footerEl) cover = Math.max(0, Math.min(1, (vh - nr.top) / Math.max(1, vh - 72)));
+        var ce = cover * cover * (3 - 2 * cover);
+        var scale = (1 - 0.04 * mobS * (1 - e)) * (1 - 0.045 * mobS * ce);
+        var ty = (1 - e) * 26 * mobS - 12 * mobS * ce;
+        sec.style.transform = 'translateY(' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(4) + ')';
+        sec.style.setProperty('--stack-dim', (0.24 * mobS * ce).toFixed(3));
       });
       parallaxImgs.forEach(function (img) {
         var r = img.parentElement.getBoundingClientRect();
