@@ -1,4 +1,4 @@
-// studiokavindya v8.3.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v8.5.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -9,6 +9,7 @@
     requestAnimationFrame(function () {
       var k = document.querySelector('.kinetic');
       if (k) k.classList.add('in');
+      document.body.classList.add('loaded');
     });
   });
 
@@ -31,6 +32,93 @@
       if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
     });
   }, 2500);
+
+  /* v8.5.0 section choreography: container triggers, contact words, price count-up */
+  var containers = document.querySelectorAll('.process,.services,.price-grid,.work-grid');
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('inview'); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    containers.forEach(function (el) { cio.observe(el); });
+  } else {
+    containers.forEach(function (el) { el.classList.add('inview'); });
+  }
+  /* IO backup: anything in viewport that missed its trigger gets revealed */
+  var backup = setInterval(function () {
+    var pending = document.querySelectorAll('.reveal:not(.in),.process:not(.inview)');
+    if (!pending.length) { clearInterval(backup); return; }
+    pending.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.94 && r.bottom > 0) {
+        el.classList.add('in'); el.classList.add('inview');
+      }
+    });
+  }, 1200);
+
+  var contactH = document.getElementById('contact-heading');
+  if (contactH) {
+    var wi = 0;
+    var wrapWords = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3 && child.textContent.trim()) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'cw';
+            var inner = document.createElement('span'); inner.className = 'cwi';
+            inner.textContent = part;
+            inner.style.transitionDelay = (0.08 + wi * 0.11) + 's'; wi++;
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+          var w2 = document.createElement('span'); w2.className = 'cw';
+          var inner2 = document.createElement('span'); inner2.className = 'cwi';
+          inner2.style.transitionDelay = (0.08 + wi * 0.11) + 's'; wi++;
+          node.replaceChild(w2, child); inner2.appendChild(child); w2.appendChild(inner2);
+        }
+      });
+    };
+    wrapWords(contactH);
+  }
+
+  var counted = false;
+  var countPrices = function () {
+    if (counted) return; counted = true;
+    document.querySelectorAll('.price-figure').forEach(function (fig) {
+      var walker = document.createTreeWalker(fig, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (walker.nextNode()) {
+        if (/\d/.test(walker.currentNode.textContent)) nodes.push(walker.currentNode);
+      }
+      nodes.forEach(function (node) {
+        var original = node.textContent;
+        var nums = original.match(/[\d,]+/g).map(function (n) { return parseInt(n.replace(/,/g, ''), 10); });
+        var t0 = performance.now(), dur = 1100;
+        var tick = function (now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          var i = 0;
+          node.textContent = original.replace(/[\d,]+/g, function () {
+            var v = Math.round(nums[i++] * e);
+            return v.toLocaleString('en-US');
+          });
+          if (p < 1) requestAnimationFrame(tick);
+          else node.textContent = original; /* exact price restored */
+        };
+        requestAnimationFrame(tick);
+      });
+    });
+  };
+  var priceGrid = document.querySelector('.price-grid');
+  if (priceGrid && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) { if (e.isIntersecting) { countPrices(); obs.disconnect(); } });
+    }, { threshold: 0.25 }).observe(priceGrid);
+  } else if (priceGrid) { countPrices(); }
 
   /* smooth anchors with sticky-header offset */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -238,6 +326,13 @@
     });
   }
 
+  var heroEl = document.querySelector('.hero');
+  var heroCopy = document.querySelector('.hero-copy');
+  var heroImg = document.querySelector('.hero-media img');
+  var playhead = document.querySelector('.playhead');
+  var tlTracks = document.querySelector('.tl-tracks');
+  var parallaxImgs = Array.prototype.slice.call(
+    document.querySelectorAll('.work-card img,.about-media img,.service img'));
   var loop = function (now) {
     if (tcEls.length) {
       var s = (now - start) / 1000;
@@ -264,6 +359,30 @@
       scale += (scaleTarget - scale) * 0.18;
       press += (pressTarget - press) * 0.25;
       cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) scale(' + (scale * press) + ')';
+    }
+    /* v8.5.0 parallax: hero grid/copy/image, playhead scrub, card images */
+    if (!document.hidden) {
+      var vh = window.innerHeight;
+      var mob = window.innerWidth < 760 ? 0.45 : 1;
+      if (heroEl) {
+        var hr = heroEl.getBoundingClientRect();
+        if (hr.bottom > 0 && hr.top < vh) {
+          var hp = Math.max(0, Math.min(1, window.scrollY / Math.max(1, hr.height)));
+          heroEl.style.setProperty('--hero-p', hp.toFixed(3));
+          if (heroCopy) heroCopy.style.transform = 'translateY(' + (-hp * 34 * mob).toFixed(1) + 'px)';
+          if (heroImg) heroImg.style.setProperty('--py', (hp * 26 * mob).toFixed(1) + 'px');
+          if (playhead && tlTracks) {
+            var tw = tlTracks.clientWidth - 52;
+            playhead.style.transform = 'translateX(' + (hp * tw).toFixed(1) + 'px)';
+          }
+        }
+      }
+      parallaxImgs.forEach(function (img) {
+        var r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var prog = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5ish */
+        img.style.setProperty('--py', (-prog * 30 * mob).toFixed(1) + 'px');
+      });
     }
     magnets.forEach(function (m) {
       m.x += (m.tx - m.x) * 0.16; m.y += (m.ty - m.y) * 0.16;
