@@ -406,4 +406,64 @@
       });
     }, { threshold: 0.12 }).observe(footer);
   } else if (footer) { footer.classList.add('in'); }
+
+  /* v8.6.0 SK logo: soft sweet WebAudio chime + whimsy (logo image untouched) */
+  var brand=document.querySelector('.site-header .brand');
+  if(brand){
+    var bt=brand.querySelector('.brand-text');
+    if(bt&&bt.firstChild&&bt.firstChild.nodeType===3){
+      var word=bt.firstChild.textContent.trim(), frag=document.createDocumentFragment();
+      word.split('').forEach(function(ch,i){var sp=document.createElement('span');sp.className='brand-letter';sp.style.setProperty('--i',i);sp.textContent=ch;frag.appendChild(sp);});
+      bt.replaceChild(frag,bt.firstChild);
+    }
+    var actx=null,lastPlay=0;
+    var playLogoSound=function(){
+      var now=performance.now(); if(now-lastPlay<160) return; lastPlay=now;
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+        if(!actx) actx=new AC();
+        if(actx.state==='suspended') actx.resume();
+        var t=actx.currentTime+0.01;
+        var master=actx.createGain(); master.gain.value=0.9;
+        var lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=5200;
+        master.connect(lp); lp.connect(actx.destination);
+        /* soft shutter tick: filtered noise, very quiet */
+        var nb=actx.createBuffer(1,actx.sampleRate*0.035,actx.sampleRate),d=nb.getChannelData(0);
+        for(var i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
+        var ns=actx.createBufferSource(); ns.buffer=nb;
+        var nf=actx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=2800; nf.Q.value=0.8;
+        var ng=actx.createGain(); ng.gain.setValueAtTime(0.035,t); ng.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+        ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start(t);
+        /* sweet two-note chime E6 -> A6, sine+triangle, gentle decay */
+        [[1318.5,0,0.11],[1760,0.075,0.085]].forEach(function(n){
+          ['sine','triangle'].forEach(function(type,k){
+            var o=actx.createOscillator(),g=actx.createGain();
+            o.type=type; o.frequency.setValueAtTime(n[0]*(k?2:1),t+n[1]);
+            var peak=n[2]*(k?0.22:1);
+            g.gain.setValueAtTime(0.0001,t+n[1]);
+            g.gain.exponentialRampToValueAtTime(peak,t+n[1]+0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001,t+n[1]+0.42);
+            o.connect(g); g.connect(master); o.start(t+n[1]); o.stop(t+n[1]+0.45);
+          });
+        });
+        window.__logoSoundPlayed=(window.__logoSoundPlayed||0)+1;
+      }catch(e){}
+    };
+    brand.addEventListener('click',function(){
+      playLogoSound();
+      brand.classList.remove('logo-pop'); void brand.offsetWidth; brand.classList.add('logo-pop');
+      var glyphs=['✦','+','▸','✦'],cols=['#003CE6','#9db800','#003CE6','#E63312'];
+      glyphs.forEach(function(g,i){
+        var sp=document.createElement('span');sp.className='brand-spark';sp.textContent=g;
+        sp.style.left='18px';sp.style.top='8px';sp.style.color=cols[i];sp.style.fontSize=(11+i*2)+'px';
+        brand.appendChild(sp);
+        sp.animate([
+          {transform:'translate(-50%,-50%) scale(.5) rotate(0deg)',opacity:1},
+          {transform:'translate(calc(-50% + '+([-26,-6,20,38][i])+'px),calc(-50% + '+([-30,-44,-38,-22][i])+'px)) scale(1.15) rotate('+([-40,20,50,80][i])+'deg)',opacity:0}
+        ],{duration:620,delay:i*35,easing:'cubic-bezier(.16,.84,.3,1)',fill:'backwards'});
+        setTimeout(function(){sp.remove();},760);
+      });
+      setTimeout(function(){brand.classList.remove('logo-pop');},720);
+    });
+  }
 })();
