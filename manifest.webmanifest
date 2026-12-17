@@ -1,0 +1,15 @@
+{
+  "name": "studiokavindya — Kavindya Sewwandi",
+  "short_name": "studiokavindya",
+  "description": "Digital marketing, video editing and photography editing, working worldwide.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F5F2",
+  "theme_color": "#F4F5F2",
+  "icons": [
+    { "src": "assets/favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "assets/avatar.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
