@@ -774,3 +774,13 @@ html.menu-open,body.menu-open{overflow:hidden}
   .site-footer.in .footer-playhead i,.fw-rec{animation:none!important}
   .site-footer.in .footer-playhead i{left:99%}
 }
+
+/* ===== v9.3.1 header always visible =====
+   Root cause: position:sticky + overflow-x:clip on html/body is unreliable
+   on iOS Safari — header un-sticks/disappears on touch scroll.
+   Fix: fixed header (immune to overflow ancestors), body offset. */
+html{overflow-x:visible}
+body{padding-top:72px}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:90;transform:none!important;opacity:1!important;visibility:visible!important}
+@media(max-width:1100px){body{padding-top:88px}}
+@media(max-width:760px){body{padding-top:74px}}
