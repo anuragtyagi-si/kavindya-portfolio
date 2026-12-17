@@ -657,3 +657,6 @@ body{background:linear-gradient(180deg,#F9F4EC,#F6E9DF 34%,#F9F4EC 62%,#F3E2D6);
 .marquee::after{background:linear-gradient(-90deg,#241423,transparent)!important}
 .price-card.price-featured{background:linear-gradient(165deg,#2A1D2E,#3A2438);color:var(--vellum)}
 .price-card.price-featured .price-figure,.price-card.price-featured h3{color:var(--vellum)}
+
+/* Round 7.1c — velvet marquee full-bleed, no pale edge fade */
+.marquee{-webkit-mask-image:none;mask-image:none}
