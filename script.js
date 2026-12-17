@@ -1,4 +1,4 @@
-// studiokavindya v9.1.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v9.2.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -152,20 +152,41 @@
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
+  /* v9.2.0 hamburger: lines morph to X, staggered panel, scroll lock */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
+      toggle.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    var closeMenu = function () { if (nav.classList.contains('open')) setMenu(false); };
+    toggle.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('open'));
+      toggle.classList.remove('pulse'); void toggle.offsetWidth;
+      toggle.classList.add('pulse');
+      setTimeout(function () { toggle.classList.remove('pulse'); }, 600);
     });
+    /* capture: unlock scroll before the smooth-anchor handler runs */
     nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', closeMenu, true);
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        closeMenu(); toggle.focus();
+      }
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (!e.target.closest('.site-nav') && !e.target.closest('.nav-toggle')) closeMenu();
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760) closeMenu();
+    }, { passive: true });
   }
 
   var copyBtn = document.getElementById('copy-email');
@@ -258,11 +279,13 @@
   var fxSelector = 'a,button,.price-card,.work-card,.service,[data-cursor]';
   document.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest && e.target.closest('.nav-toggle')) return;
     var el = e.target.closest ? e.target.closest(fxSelector) : null;
     if (el) clickBurst(e.clientX, e.clientY, el);
   }, { passive: true });
   document.addEventListener('click', function (e) {
     if (e.detail !== 0) return; /* keyboard activation: burst at element centre */
+    if (e.target.closest && e.target.closest('.nav-toggle')) return;
     var el = e.target.closest ? e.target.closest(fxSelector) : null;
     if (!el) return;
     var r = el.getBoundingClientRect();
