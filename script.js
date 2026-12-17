@@ -1,4 +1,4 @@
-// studiokavindya v8.9.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v9.0.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -447,30 +447,40 @@
         playhead.style.transform = 'translateX(' + (eased * tw).toFixed(1) + 'px)';
       }
       tlLast = now;
-      /* v8.9.0 stack + morph: entering card fades/zooms in while the card
-         being covered scales down and dims under it */
+      /* v9.0.0 stack morph blend: one continuous smootherstep progress
+         per card drives scale/translate/radius/shadow/edge-sheen in,
+         and previous-card scale/dim out — no abrupt steps */
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var smoother = function (p) { p = Math.max(0, Math.min(1, p)); return p * p * p * (p * (p * 6 - 15) + 10); };
       if (!reduceMotion) stackEls.forEach(function (sec, i) {
         var r = sec.getBoundingClientRect();
         var next = stackEls[i + 1];
         var nr = next ? next.getBoundingClientRect() : null;
         if (r.bottom < -80 || (r.top > vh && (!nr || nr.top > vh))) return;
         var mobS = window.innerWidth < 769 ? 0.45 : 1;
-        /* entry fade/zoom (content sections only, as v8.8.0) */
-        var e = 1;
-        if (sec.classList.contains('section')) {
-          var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
-          e = 1 - Math.pow(1 - p, 3);
-          sec.style.opacity = '1'; /* stack card stays opaque; content reveals fade */
-        }
-        /* exit: cover progress of the next card sliding over this one */
-        var cover = 0;
-        if (nr && next !== footerEl) cover = Math.max(0, Math.min(1, (vh - nr.top) / Math.max(1, vh - 72)));
-        var ce = cover * cover * (3 - 2 * cover);
-        var scale = (1 - 0.04 * mobS * (1 - e)) * (1 - 0.045 * mobS * ce);
-        var ty = (1 - e) * 26 * mobS - 12 * mobS * ce;
-        sec.style.transform = 'translateY(' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(4) + ')';
-        sec.style.setProperty('--stack-dim', (0.24 * mobS * ce).toFixed(3));
+        var isHero = sec.classList.contains('hero');
+        /* entry morph: long blend zone, completes just before pin */
+        var e = isHero ? 1 : smoother((vh - r.top) / (vh * 0.94));
+        /* exit: cover progress of next card sliding over this one */
+        var ce = nr ? smoother((vh - nr.top) / Math.max(1, vh - 72)) : 0;
+        var scale = (1 - 0.03 * mobS * (1 - e)) * (1 - 0.05 * mobS * ce);
+        var ty = (1 - e) * 30 * mobS - 14 * mobS * ce;
+        sec.style.transform = 'translateY(' + ty.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
+        /* corner radius morph: large soft -> settled Signal frame */
+        var rSettled = window.innerWidth < 769 ? 20 : 30;
+        var rStart = window.innerWidth < 769 ? 38 : 58;
+        sec.style.setProperty('--stack-radius', (isHero ? 0 : rSettled + (rStart - rSettled) * (1 - e)).toFixed(1) + 'px');
+        /* shadow grows gradually as card rises over previous */
+        sec.style.setProperty('--stack-shadow-y', (-8 - 20 * e * mobS - 4 * (1 - mobS)).toFixed(1) + 'px');
+        sec.style.setProperty('--stack-shadow-blur', (26 + 38 * e * mobS + 8 * (1 - mobS)).toFixed(1) + 'px');
+        sec.style.setProperty('--stack-shadow-a', (0.08 + 0.16 * e).toFixed(3));
+        /* edge sheen peaks mid-blend, gone when settled */
+        sec.style.setProperty('--stack-edge', (isHero ? 0 : Math.sin(Math.PI * e)).toFixed(3));
+        /* previous-card dim veil, continuous with cover */
+        sec.style.setProperty('--stack-dim', (0.30 * mobS * ce).toFixed(3));
+        /* content head fade/zoom synced to same progress */
+        sec.style.setProperty('--stack-entry', e.toFixed(3));
+        if (sec.classList.contains('section')) sec.style.opacity = '1';
       });
       parallaxImgs.forEach(function (img) {
         var r = img.parentElement.getBoundingClientRect();
