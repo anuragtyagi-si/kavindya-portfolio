@@ -1,4 +1,4 @@
-// studiokavindya v9.2.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
+// studiokavindya v9.3.0 — Signal Grid smooth motion. Vanilla, single rAF loop,
 // transform/opacity only, passive listeners.
 (function () {
   'use strict';
@@ -510,6 +510,64 @@
         setTimeout(function(){sp.remove();},760);
       });
       setTimeout(function(){brand.classList.remove('logo-pop');},720);
+    });
+  }
+
+  /* v9.3.0 footer wordmark: magnetic lift ripple + tap wave & sparkles */
+  var fw = document.querySelector('.footer-wordmark');
+  if (fw) {
+    var fwLetters = Array.prototype.slice.call(fw.querySelectorAll('span'));
+    fwLetters.forEach(function (el, i) { el.style.setProperty('--i', i); });
+    setTimeout(function () { if (footer) footer.classList.add('settled'); }, 2600);
+    var fwFine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (fwFine && !fxReduced) {
+      fw.addEventListener('pointermove', function (e) {
+        var r = fw.getBoundingClientRect();
+        var c = ((e.clientX - r.left) / r.width) * (fwLetters.length - 1);
+        fwLetters.forEach(function (el, i) {
+          var d = i - c;
+          el.style.setProperty('--lift', Math.exp(-(d * d) / 5.12).toFixed(3));
+        });
+      }, { passive: true });
+      fw.addEventListener('pointerleave', function () {
+        fwLetters.forEach(function (el) { el.style.setProperty('--lift', '0'); });
+      });
+    }
+    var fwLastTap = 0;
+    fw.addEventListener('click', function (e) {
+      var now = performance.now(); if (now - fwLastTap < 280) return; fwLastTap = now;
+      var r = fw.getBoundingClientRect();
+      var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var idx = Math.round(ratio * (fwLetters.length - 1));
+      if (!fxReduced) {
+        fwLetters.forEach(function (el, i) {
+          var dist = Math.abs(i - idx);
+          el.animate([
+            { transform: 'translateY(0) rotate(0deg) scale(1)' },
+            { transform: 'translateY(-.17em) rotate(' + (i < idx ? 3 : -3) + 'deg) scale(1.07)', offset: 0.38 },
+            { transform: 'translateY(.03em) rotate(' + (i < idx ? -1 : 1) + 'deg) scale(.99)', offset: 0.72 },
+            { transform: 'translateY(0) rotate(0deg) scale(1)' }
+          ], { duration: 780, delay: dist * 48, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        });
+        var glyphs = ['✦', '+', '▸', '✦', '■', '+', '✦', '▸', '+', '✦'];
+        var cols = ['#D9FF43', '#6696FF', '#F4F5F2', '#D9FF43', '#003CE6', '#6696FF', '#E63312', '#D9FF43', '#F4F5F2', '#6696FF'];
+        glyphs.forEach(function (g, i) {
+          var sp = document.createElement('span');
+          sp.className = 'fw-spark'; sp.textContent = g;
+          sp.style.left = (e.clientX - r.left) + 'px';
+          sp.style.top = (e.clientY - r.top) + 'px';
+          sp.style.color = cols[i];
+          sp.style.fontSize = (11 + (i % 4) * 4) + 'px';
+          fw.appendChild(sp);
+          var ang = (i / glyphs.length) * Math.PI * 2 + 0.4;
+          var distPx = 46 + (i % 3) * 26;
+          sp.animate([
+            { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 1 },
+            { transform: 'translate(calc(-50% + ' + (Math.cos(ang) * distPx).toFixed(0) + 'px),calc(-50% + ' + (Math.sin(ang) * distPx - 34).toFixed(0) + 'px)) scale(1.15) rotate(' + (i % 2 ? 70 : -70) + 'deg)', opacity: 0 }
+          ], { duration: 820, delay: i * 28, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards' });
+          setTimeout(function () { sp.remove(); }, 1150);
+        });
+      }
     });
   }
 })();
