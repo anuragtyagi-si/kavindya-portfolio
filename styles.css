@@ -650,3 +650,10 @@ body{background:linear-gradient(180deg,#F9F4EC,#F6E9DF 34%,#F9F4EC 62%,#F3E2D6);
 .contact .btn-primary:hover{background:var(--rose-deep)}
 .contact .bg-word{-webkit-text-stroke-color:rgba(135,99,31,.30)}
 ::selection{background:var(--rose-deep);color:#fff}
+
+/* Round 7.1b — contrast fixes from live verification */
+.marquee,.marquee-track,.marquee-track span{color:var(--vellum)}
+.marquee::before,.marquee::after{background:linear-gradient(90deg,#241423,transparent)!important}
+.marquee::after{background:linear-gradient(-90deg,#241423,transparent)!important}
+.price-card.price-featured{background:linear-gradient(165deg,#2A1D2E,#3A2438);color:var(--vellum)}
+.price-card.price-featured .price-figure,.price-card.price-featured h3{color:var(--vellum)}
