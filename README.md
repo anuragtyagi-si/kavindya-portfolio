@@ -1,6 +1,6 @@
 # Studio Kavindya — Portfolio Website
 
-Personal portfolio for **Kavindya Sewwandi** — digital marketing specialist, video editor and photography editor based in Sri Lanka.
+Personal portfolio for **Kavindya Sewwandi** — digital marketing specialist, video editor and photography editor working worldwide.
 
 - Live: https://studiokavindya.cv/ (GitHub Pages custom domain)
 - Preview: https://anuragtyagi-si.github.io/kavindya-portfolio/

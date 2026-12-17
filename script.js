@@ -411,3 +411,35 @@
   addEventListener('resize', kick, { passive: true });
   kick();
 })();
+
+/* Round 7 — intro curtain once per session + velocity marquee skew */
+(function () {
+  var curtain = document.querySelector('.intro-curtain');
+  if (curtain) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('sk-intro') === '1'; } catch (e) {}
+    if (!seen && !location.hash) {
+      curtain.classList.add('play');
+      try { sessionStorage.setItem('sk-intro', '1'); } catch (e) {}
+      setTimeout(function () { curtain.remove(); }, 2200); /* failsafe */
+    } else {
+      curtain.remove();
+    }
+  }
+  var marquees = document.querySelectorAll('.marquee');
+  if (!marquees.length) return;
+  var lastY = window.scrollY, vel = 0, raf = null;
+  function settle() {
+    vel *= 0.88;
+    if (Math.abs(vel) < 0.02) { vel = 0; raf = null; }
+    else raf = requestAnimationFrame(settle);
+    marquees.forEach(function (m) { m.style.setProperty('--vel', vel.toFixed(3)); });
+  }
+  addEventListener('scroll', function () {
+    var y = window.scrollY;
+    vel = Math.max(-3.2, Math.min(3.2, (y - lastY) * -0.045));
+    lastY = y;
+    marquees.forEach(function (m) { m.style.setProperty('--vel', vel.toFixed(3)); });
+    if (!raf) raf = requestAnimationFrame(settle);
+  }, { passive: true });
+})();
