@@ -592,3 +592,61 @@ html.js .service.in:hover img{transform:scale(1.025);transition:transform .8s va
   .rec-badge{top:16px;right:42px;font-size:.6rem}
   .footer-wordmark{font-size:clamp(2.4rem,13vw,4rem)}
 }
+
+/* ===== Round 7.1 — THEME CHANGE: Rose Quartz Gallery (light-first) =====
+   Was: Atelier Cinema (dark hero/work/contact, ivory bands).
+   Now: vellum + rose-quartz light gallery, ink type, one velvet work
+   chapter, velvet footer. Brand palette kept, colour world reversed. */
+:root{--rose-deep:#A85D6B;--quartz:#F6E7DE;--quartz-2:#EFD9CE}
+body{background:linear-gradient(180deg,#F9F4EC,#F6E9DF 34%,#F9F4EC 62%,#F3E2D6);color:var(--ink)}
+/* header — light glass */
+.site-header{background:rgba(249,244,236,.86);color:var(--ink);border-bottom:1px solid rgba(135,99,31,.22)}
+.brand-text small{color:var(--gold-dark)}
+.site-nav a:hover{color:var(--rose-deep)}
+.nav-cta{background:var(--ink);color:var(--vellum)!important}
+.nav-cta:hover{background:var(--rose-deep)}
+.nav-toggle span{background:var(--ink)}
+@media(max-width:680px){.site-nav{background:#F9F4EC;border-bottom-color:rgba(135,99,31,.22)}}
+/* hero — rose quartz gallery, light stage */
+.hero{color:var(--ink);
+  background:
+    radial-gradient(980px 560px at 92% -12%,rgba(223,163,176,.55),transparent 62%),
+    radial-gradient(860px 540px at -10% 108%,rgba(216,180,114,.38),transparent 60%),
+    radial-gradient(620px 420px at 55% 118%,rgba(196,139,122,.28),transparent 65%),
+    linear-gradient(158deg,#FBF7F0,#F6E7DE 58%,#EFD9CE)}
+.hero h1{color:var(--ink)}
+.hero h1 em{color:var(--rose-deep)}
+.hero .eyebrow{color:var(--gold-dark)}
+.hero-sub{color:#5C4A55}
+.hero-sub strong{color:var(--ink)}
+.hero-roles li{border-color:rgba(29,20,32,.28);color:#5C4A55;background:rgba(255,253,249,.5)}
+.hero .btn-primary{background:var(--ink);color:var(--vellum)}
+.hero .btn-primary:hover{background:var(--rose-deep)}
+.hero .btn-ghost{border-color:rgba(29,20,32,.55);color:var(--ink)}
+.hero .btn-ghost:hover{background:var(--ink);color:var(--vellum)}
+.hero-media figcaption{color:#6E5F6B}
+.hero-media img{box-shadow:0 44px 90px -34px rgba(122,74,60,.55)}
+.hero-artist{filter:drop-shadow(0 22px 22px rgba(122,74,60,.35)) drop-shadow(0 0 24px rgba(216,180,114,.22))}
+/* marquee — velvet ribbon chapter */
+.marquee{background:linear-gradient(90deg,#241423,#3A2438 50%,#241423);border-block:1px solid rgba(214,175,102,.35);color:var(--vellum)}
+.marquee-track i{color:#D6AF66}
+/* light sections on quartz */
+.section h2 em{color:var(--rose-deep)}
+.section-dark h2 em{color:var(--rose-light,#DFA3B0)}
+.price-card{background:rgba(255,253,249,.92)}
+.why{background:linear-gradient(150deg,#F3E2D6,#EFD9CE)}
+/* contact — light quartz finale (footer stays velvet) */
+.contact{color:var(--ink);
+  background:
+    radial-gradient(860px 480px at 50% -18%,rgba(223,163,176,.6),transparent 62%),
+    radial-gradient(700px 420px at 88% 112%,rgba(216,180,114,.35),transparent 60%),
+    linear-gradient(168deg,#F9F0E6,#F1DCD0)}
+.contact h2 em{color:var(--rose-deep)}
+.contact .eyebrow{color:var(--gold-dark)}
+.contact .folio{color:var(--gold-dark);border-color:rgba(135,99,31,.45)}
+.contact-lede{color:#5C4A55}
+.contact-meta{color:#6E5F6B}
+.contact .btn-primary{background:var(--ink);color:var(--vellum)}
+.contact .btn-primary:hover{background:var(--rose-deep)}
+.contact .bg-word{-webkit-text-stroke-color:rgba(135,99,31,.30)}
+::selection{background:var(--rose-deep);color:#fff}
