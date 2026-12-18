@@ -854,3 +854,75 @@ html.js .price-featured.in .price-badge.badge-wiggle{
 
 /* v12.0.0 Rose Quartz: gold hint in progress + footer sweep */
 .scroll-progress i{background:linear-gradient(90deg,var(--olive),var(--olive-mid),var(--amber))}
+
+/* ===== v13.0.0 Vibrant Artistic accents on Olive & Amber base =====
+   Cream/olive/amber stays ~80% surface; vibrant accents ~20%:
+   coral, fuchsia, sunny, mint, lavender. No blue primary. */
+:root{--coral:#FF6B4A;--fuchsia:#D6336C;--sunny:#FFC53D;--mint:#3ECF8E;--lav:#9B7EDE;
+  --rainbow:linear-gradient(90deg,var(--coral),var(--fuchsia),var(--lav),var(--mint),var(--sunny),var(--coral))}
+::selection{background:var(--sunny);color:var(--ink)}
+.scroll-progress i{background:var(--rainbow);background-size:200% 100%}
+.eyebrow-block{background:linear-gradient(135deg,var(--coral),var(--fuchsia))}
+#services .folio{background:var(--coral);color:#fff}
+#pricing .folio{background:var(--fuchsia);color:#fff}
+#work .folio{background:var(--sunny);color:var(--ink)}
+#process .folio{background:var(--mint);color:var(--ink)}
+#about .folio{background:var(--lav);color:#fff}
+#contact .folio{background:linear-gradient(90deg,var(--coral),var(--fuchsia));color:#fff}
+.hl-fill{background:linear-gradient(100deg,var(--sunny),#FFE29A 55%,var(--fill));padding:0 .12em}
+.hero h1 .hl-fill{background:linear-gradient(100deg,var(--coral),var(--fuchsia));color:#fff}
+.hl-olive{background:linear-gradient(92deg,var(--olive),var(--mint) 60%,var(--fuchsia));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-roles li:nth-child(1){box-shadow:4px 4px 0 var(--coral)}
+.hero-roles li:nth-child(2){box-shadow:4px 4px 0 var(--fuchsia)}
+.hero-roles li:nth-child(3){box-shadow:4px 4px 0 var(--mint)}
+.btn-primary{background:linear-gradient(100deg,var(--olive),#5A7A3E);box-shadow:6px 6px 0 var(--coral)}
+.btn-primary:hover{box-shadow:9px 9px 0 var(--fuchsia)}
+.nav-cta{box-shadow:4px 4px 0 var(--fuchsia)}
+.nav-cta:hover{box-shadow:6px 6px 0 var(--coral)}
+.site-nav a:nth-child(1):hover{color:var(--coral)} .site-nav a:nth-child(2):hover{color:var(--fuchsia)}
+.site-nav a:nth-child(3):hover{color:#B8860B} .site-nav a:nth-child(4):hover{color:#1E9E6A}
+.site-nav a:nth-child(5):hover{color:var(--lav)}
+.rec-badge i,.rec-dot{background:var(--coral)}
+.clip.c1{background:var(--coral)!important}.clip.c2{background:var(--sunny)!important}.clip.c3{background:var(--mint)!important}
+.clip.c4{background:var(--fuchsia)!important}.clip.c5{background:var(--lav)!important}
+.clip.c6{background:var(--amber)!important}.clip.c7{background:var(--coral)!important}.clip.c8{background:var(--mint)!important}
+.marquee-track span:nth-of-type(6n+1){color:var(--coral)} .marquee-track span:nth-of-type(6n+2){color:var(--sunny)}
+.marquee-track span:nth-of-type(6n+3){color:var(--mint)} .marquee-track span:nth-of-type(6n+4){color:#FF8FB5}
+.marquee-track span:nth-of-type(6n+5){color:#C4B0F0} .marquee-track span:nth-of-type(6n+6){color:var(--amber)}
+.marquee-track i:nth-of-type(3n+1){color:var(--coral)} .marquee-track i:nth-of-type(3n+2){color:var(--sunny)} .marquee-track i:nth-of-type(3n){color:var(--mint)}
+.service{box-shadow:inset 8px 0 0 var(--coral)}
+.service:nth-child(2){box-shadow:inset 8px 0 0 var(--fuchsia)}
+.service:nth-child(3){box-shadow:inset 8px 0 0 var(--mint)}
+.service:nth-child(1)::before{background:linear-gradient(100deg,var(--coral),#E85A38)}
+.service:nth-child(2)::before{background:linear-gradient(100deg,var(--fuchsia),#B02858)}
+.service:nth-child(3)::before{background:linear-gradient(100deg,#2BAE74,var(--olive))}
+.service:nth-child(1) .service-num{color:var(--coral)} .service:nth-child(2) .service-num{color:var(--fuchsia)} .service:nth-child(3) .service-num{color:#1E9E6A}
+.price-card{border-top:10px solid var(--sunny)}
+.price-card:nth-child(2){border-top:10px solid var(--fuchsia)}
+.price-card:nth-child(3){border-top:10px solid var(--mint)}
+.price-card:nth-child(1):hover{box-shadow:15px 15px 0 var(--sunny)}
+.price-card:nth-child(2):hover{box-shadow:15px 15px 0 var(--fuchsia)}
+.price-card:nth-child(3):hover{box-shadow:15px 15px 0 var(--mint)}
+.price-badge{background:linear-gradient(100deg,var(--coral),var(--fuchsia));color:#fff}
+.work-card{border-top:8px solid var(--coral)}
+.work-card:nth-child(2){border-top-color:var(--sunny)} .work-card:nth-child(3){border-top-color:var(--mint)}
+.work-card:nth-child(4){border-top-color:var(--lav)} .work-card:nth-child(5){border-top-color:var(--fuchsia)}
+.work-card:nth-child(6){border-top-color:var(--amber)}
+.work-card:nth-child(1):hover{box-shadow:14px 14px 0 var(--coral)} .work-card:nth-child(2):hover{box-shadow:14px 14px 0 var(--sunny)}
+.work-card:nth-child(3):hover{box-shadow:14px 14px 0 var(--mint)} .work-card:nth-child(4):hover{box-shadow:14px 14px 0 var(--lav)}
+.work-card:nth-child(5):hover{box-shadow:14px 14px 0 var(--fuchsia)} .work-card:nth-child(6):hover{box-shadow:14px 14px 0 var(--amber)}
+.work-card img{filter:saturate(1.12) contrast(1.06)}
+.process li:nth-child(1){box-shadow:inset 0 8px 0 var(--coral)} .process li:nth-child(2){box-shadow:inset 0 8px 0 var(--sunny)}
+.process li:nth-child(3){box-shadow:inset 0 8px 0 var(--mint)} .process li:nth-child(4){box-shadow:inset 0 8px 0 var(--lav)}
+.process li:nth-child(1):hover{background:#FFE9E2} .process li:nth-child(2):hover{background:#FFF3D6}
+.process li:nth-child(3):hover{background:#E2F7EC} .process li:nth-child(4):hover{background:#EFE9FB}
+.why{background:linear-gradient(120deg,var(--olive),#3E5A34 55%,#6B3A5B)}
+.why strong{color:var(--sunny)}
+.contact{background:linear-gradient(120deg,var(--fill),#FDEBC8 55%,#FBDCE8)}
+.about-media img,.hero-media img{filter:saturate(1.1) contrast(1.05)}
+#sk-cursor{background:var(--fuchsia)} #sk-cursor-dot{background:var(--sunny)}
+.click-fx s{border-color:var(--fuchsia)}
+.footer-wordmark .fw-solid{background:var(--rainbow);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.footer-wordmark .fw-line{-webkit-text-stroke-color:var(--lav)}
+.site-footer.in .footer-wordmark .fw-solid{background-image:linear-gradient(105deg,var(--coral),var(--sunny) 35%,#fff 50%,var(--fuchsia) 65%,var(--lav))}
+.site-footer.in .footer-wordmark .fw-line{background-image:linear-gradient(105deg,transparent 35%,rgba(255,197,61,.95) 48%,rgba(62,207,142,.95) 58%,transparent 70%)}

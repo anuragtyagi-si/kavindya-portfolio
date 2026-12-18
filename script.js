@@ -208,7 +208,7 @@
   fxLayer.className = 'click-fx';
   fxLayer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(fxLayer);
-  var fxColors = ['#465638', '#DCE2C9', '#232820', '#465638', '#DCE2C9', '#FFFFFF'];
+  var fxColors = ['#FF6B4A', '#D6336C', '#FFC53D', '#3ECF8E', '#9B7EDE', '#E7B56D'];
   var fxGlyphs = ['+', '×', '▸'];
   var fxReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fxLast = 0, fxActive = 0;
@@ -246,16 +246,16 @@
         var b = document.createElement('b');
         b.textContent = g;
         b.style.fontSize = fxRand(14, 18).toFixed(0) + 'px';
-        b.style.color = gi === 1 ? '#232820' : '#465638';
+        b.style.color = ['#FF6B4A','#D6336C','#B8860B'][gi%3];
         var a2 = fxRand(0, Math.PI * 2), d2 = fxRand(40, 72);
         spawn(b, Math.cos(a2) * d2, Math.sin(a2) * d2 - 14, fxRand(-70, 70), fxRand(740, 880), 30);
       });
       var rec = document.createElement('i');
       rec.className = 'rec';
-      rec.style.width = '10px'; rec.style.height = '10px'; rec.style.background = '#C98A2D';
+      rec.style.width = '10px'; rec.style.height = '10px'; rec.style.background = '#FF6B4A';
       spawn(rec, fxRand(-26, 26), fxRand(-70, -48), 0, 820, 10);
     }
-    [[20, '#465638', 0], [14, '#DCE2C9', 70]].forEach(function (r) {
+    [[20, '#D6336C', 0], [14, '#FFC53D', 70]].forEach(function (r) {
       var s = document.createElement('s');
       s.style.width = r[0] + 'px'; s.style.height = r[0] + 'px'; s.style.borderColor = r[1];
       s.style.left = x + 'px'; s.style.top = y + 'px';
@@ -498,7 +498,7 @@
     brand.addEventListener('click',function(){
       playLogoSound();
       brand.classList.remove('logo-pop'); void brand.offsetWidth; brand.classList.add('logo-pop');
-      var glyphs=['✦','+','▸','✦'],cols=['#465638','#465638','#465638','#C98A2D'];
+      var glyphs=['✦','+','▸','✦'],cols=['#FF6B4A','#D6336C','#FFC53D','#3ECF8E'];
       glyphs.forEach(function(g,i){
         var sp=document.createElement('span');sp.className='brand-spark';sp.textContent=g;
         sp.style.left='18px';sp.style.top='8px';sp.style.color=cols[i];sp.style.fontSize=(11+i*2)+'px';
@@ -550,7 +550,7 @@
           ], { duration: 780, delay: dist * 48, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
         });
         var glyphs = ['✦', '+', '▸', '✦', '■', '+', '✦', '▸', '+', '✦'];
-        var cols = ['#DCE2C9', '#A9B98F', '#F4F3E9', '#DCE2C9', '#465638', '#A9B98F', '#C98A2D', '#DCE2C9', '#F4F3E9', '#A9B98F'];
+        var cols = ['#FF6B4A', '#FFC53D', '#3ECF8E', '#9B7EDE', '#D6336C', '#E7B56D', '#F4F3E9', '#FF8FB5', '#C4B0F0', '#465638'];
         glyphs.forEach(function (g, i) {
           var sp = document.createElement('span');
           sp.className = 'fw-spark'; sp.textContent = g;
@@ -593,7 +593,7 @@
       var cx = priceBadge.offsetLeft + priceBadge.offsetWidth / 2;
       var cy = priceBadge.offsetTop + priceBadge.offsetHeight / 2;
       var glyphs = ['✦', '+', '▸', '✦', '■', '+', '✦', '+'];
-      var cols = ['#465638', '#C98A2D', '#232820', '#465638', '#C98A2D', '#232820', '#465638', '#C98A2D'];
+      var cols = ['#FF6B4A', '#D6336C', '#FFC53D', '#3ECF8E', '#9B7EDE', '#E7B56D', '#FF8FB5', '#465638'];
       glyphs.forEach(function (g, i) {
         var sp = document.createElement('span');
         sp.className = 'badge-spark'; sp.textContent = g;
