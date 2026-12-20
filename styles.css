@@ -307,3 +307,23 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .reveal,.kw>span{opacity:1!important;transform:none!important}
   .badge{animation:none;transform:rotate(-3deg)}
 }
+
+/* ===== v14.1.0 premium MATCH CUT buttons ===== */
+.btn{position:relative;overflow:hidden;isolation:isolate;min-height:58px;padding:1rem 1.9rem;border-radius:999px;font-size:1.2rem;letter-spacing:.06em;box-shadow:0 8px 0 rgba(38,18,33,.9),0 18px 34px rgba(38,18,33,.22);transition:transform .28s var(--ease-lux),box-shadow .28s var(--ease-lux),filter .28s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);transition:transform .65s var(--ease-lux)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(38,18,33,.9),0 24px 42px rgba(38,18,33,.28)}
+.btn:hover::before{transform:translateX(130%)}
+.btn:active{transform:translateY(2px) scale(.985);box-shadow:0 3px 0 rgba(38,18,33,.9),0 10px 20px rgba(38,18,33,.2)}
+.btn svg{width:22px;height:22px;stroke-width:2.2}
+.btn-solid{background:linear-gradient(120deg,var(--vermilion),#FF7A45 55%,var(--saffron));color:var(--aubergine);border-color:var(--aubergine)}
+.btn-solid:hover{background:linear-gradient(120deg,var(--saffron),#FF7A45 55%,var(--vermilion));filter:saturate(1.08)}
+.btn-dark{background:linear-gradient(120deg,var(--vermilion),var(--berry) 60%,#D6336C);color:#FFF7EA;border:2px solid var(--saffron);box-shadow:0 8px 0 rgba(0,0,0,.55),0 18px 38px rgba(255,86,55,.35)}
+.btn-dark:hover{background:linear-gradient(120deg,#D6336C,var(--berry) 45%,var(--vermilion));box-shadow:0 12px 0 rgba(0,0,0,.55),0 24px 44px rgba(255,86,55,.45)}
+.btn-saffron{background:linear-gradient(120deg,var(--saffron),#FFB03A);color:var(--aubergine)}
+.btn-ghost{background:rgba(255,247,234,.65);backdrop-filter:blur(6px)}
+.btn-ghost-light{background:rgba(255,247,234,.12);color:var(--paper);border-color:var(--paper)}
+.price-card .btn{width:100%;justify-content:center;margin-top:auto}
+.price-card.featured .btn{font-size:1.3rem;padding:1.1rem 1.9rem}
+@media(max-width:760px){.btn{min-height:56px;width:100%;justify-content:center;font-size:1.15rem}.price-card .btn{min-height:58px}}
+.btn{white-space:nowrap}
+@media(max-width:760px){.btn{font-size:1.02rem;padding:.9rem 1rem;gap:.5rem}.price-card.featured .btn{font-size:1.12rem}}
